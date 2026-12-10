@@ -2,7 +2,7 @@
 
 > **Status:** versioned nuclear-transition JSON import, `.x17project` files, simulation manifests,
 > scientific report JSON/CSV, research text reports, displayed-page JSON and full evidence catalogue
-> exports are implemented, together with joint-spectrum JSON input and complete text reports.
+> exports are implemented, together with joint-spectrum JSON input, a CSV-count packager and complete text reports.
 > The offline catalogue contains 17 source-pinned records, including the
 > three baseline mass estimates, not raw experimental events.
 > Project files do not persist simulation event or analysis payloads.
@@ -515,6 +515,40 @@ This table is diagnostic, **not a calibrated goodness-of-fit p-value**. The same
 bootstrap is used, conditional on the fixed inputs. Report snapshots use format 1.1 when any
 folded model is present, otherwise the original compatible format 1.0. Project files still do
 not restore these analysis payloads; export the report explicitly.
+
+### Preparing per-bin CSV counts
+
+`scripts/convert_joint_spectrum_csv.py` packages plain count tables with a JSON manifest into
+the format above. It uses only Python's standard library. The helper does not digitize plots,
+infer missing counts, background, response, signal templates, uncertainties or independence, and
+does not validate the scientific model. The application remains the authoritative input validator.
+
+Each CSV has exactly these columns, in this order:
+
+```csv
+bin_low,bin_high,count
+14,16,3
+16,17,0
+```
+
+Edges must be finite, increasing, contiguous, and in the units declared by the existing joint
+format (`MeV/c^2`). Counts must be unweighted nonnegative integers below 2^53. Weighted yields,
+background-subtracted values and missing bins are rejected. The schema supports 2-8 datasets,
+each with 1-1000 bins.
+
+Create a manifest using the documented joint-input fields and model definitions above. In each
+dataset, keep its source, provenance, sample ID, model and all required uncertainties, omit
+`binEdges` and `counts`, and add `csvFile` pointing to its count table. `csvFile` is converter-only
+and is removed from the generated joint input. Paths are relative to the manifest:
+
+```powershell
+python scripts/convert_joint_spectrum_csv.py data/manifest.json data/joint-input.json
+```
+
+The converter refuses to overwrite the manifest, source CSVs or an existing output (use
+`--force` only to replace an output). Its independence fields are declarations, not verification.
+It packages mass-like spectra in the current `MeV/c^2` format; it does not convert PADME
+`sqrt(s)` scan tables or perform a direct HEPData/YAML import.
 
 ## 11. Independent replication protocol
 

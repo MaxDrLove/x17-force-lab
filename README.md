@@ -49,9 +49,13 @@ data-availability statements on 2026-12-10. The full audit is in
    or branching ratio.
 6. **Calibration samples.** Their identifiers, declared disjoint from the signal sample.
 
-A CSV, YAML or HEPData submission is enough. We convert it to the
-[documented JSON format](docs/DATA_FORMAT.md#10-joint-binned-spectrum-input-and-report) and
-publish the conversion script and the report for your review **before** any result is shown.
+A per-bin CSV plus the documented source/model manifest can now be packaged with the
+[standard-library converter](scripts/convert_joint_spectrum_csv.py) into the
+[joint-spectrum JSON format](docs/DATA_FORMAT.md#preparing-per-bin-csv-counts). The converter
+copies observed unweighted counts only; it cannot infer a detector response, background, signal
+templates, uncertainties or sample independence. HEPData/YAML tables still need to be mapped to
+the documented schema, and PADME `sqrt(s)` scans are not supported by the current mass-unit format.
+Any proposed analysis and report should be reviewed by the data provider **before** interpretation.
 To offer data or comment, [open a data-offer issue](../../issues/new?template=data-offer.md).
 
 ### What a release would unlock

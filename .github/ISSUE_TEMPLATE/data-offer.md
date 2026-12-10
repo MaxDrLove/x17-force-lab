@@ -10,6 +10,10 @@ labels: data
 **Where the data are, or will be** (HEPData, Zenodo, supplementary file, on request):
 
 **What is included.** Tick what applies; see the README's "Minimum useful release" section.
+For unweighted mass-bin counts, a CSV with `bin_low,bin_high,count` columns can be packaged using
+the [documented converter](../../docs/DATA_FORMAT.md#preparing-per-bin-csv-counts). The JSON manifest
+must still provide sourced backgrounds, detector response, signal templates, uncertainties and
+sample/independence declarations. The converter does not infer or verify these.
 
 - [ ] Unweighted integer counts per bin, with bin edges and the variable used
 - [ ] Exposure, sample identifier and selection definition
