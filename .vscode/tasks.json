@@ -1,0 +1,46 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build: Debug x64 + tests",
+            "type": "process",
+            "command": "pwsh",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/build.ps1", "-Configuration", "Debug", "-Platform", "x64"],
+            "problemMatcher": "$msCompile",
+            "group": { "kind": "build", "isDefault": true }
+        },
+        {
+            "label": "build: Release x64 + tests",
+            "type": "process",
+            "command": "pwsh",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/build.ps1", "-Configuration", "Release", "-Platform", "x64"],
+            "problemMatcher": "$msCompile",
+            "group": "build"
+        },
+        {
+            "label": "build: Debug x64 (no tests)",
+            "type": "process",
+            "command": "pwsh",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/build.ps1", "-Configuration", "Debug", "-Platform", "x64", "-SkipTests"],
+            "problemMatcher": "$msCompile",
+            "group": "build"
+        },
+        {
+            "label": "test: unit tests (Debug x64)",
+            "type": "process",
+            "command": "${workspaceFolder}/build/bin/x64/Debug/x17tests/x17tests.exe",
+            "dependsOn": "build: Debug x64 (no tests)",
+            "problemMatcher": [],
+            "group": { "kind": "test", "isDefault": true }
+        },
+        {
+            "label": "test: UI smoke (Debug x64)",
+            "type": "process",
+            "command": "pwsh",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/ui-smoke.ps1", "-Configuration", "Debug", "-Platform", "x64"],
+            "dependsOn": "build: Debug x64 (no tests)",
+            "problemMatcher": [],
+            "group": "test"
+        }
+    ]
+}

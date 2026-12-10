@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Application layer (MVC models and controllers). Pure ISO C++23, no WinUI dependency, fully unit-testable. -->
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{AA8B0508-28C2-4D56-9415-10E3D64D93AD}</ProjectGuid>
+    <RootNamespace>x17app</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Vcpkg">
+    <VcpkgEnableManifest>true</VcpkgEnableManifest>
+    <VcpkgManifestRoot>$(X17RepoRoot)</VcpkgManifestRoot>
+    <VcpkgInstalledDir>$(X17RepoRoot)vcpkg_installed\</VcpkgInstalledDir>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset Condition="'$(DefaultPlatformToolset)' != ''">$(DefaultPlatformToolset)</PlatformToolset>
+    <PlatformToolset Condition="'$(PlatformToolset)' == ''">v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)' == 'Debug'">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)' == 'Release'">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(X17RepoRoot)msbuild\X17.Cpp.props" />
+  </ImportGroup>
+  <PropertyGroup>
+    <X17VcpkgRoot Condition="'$(X17VcpkgRoot)' == '' and '$(VCPKG_ROOT)' != ''">$(VCPKG_ROOT)\</X17VcpkgRoot>
+    <X17VcpkgRoot Condition="'$(X17VcpkgRoot)' == ''">$(VsInstallRoot)\VC\vcpkg\</X17VcpkgRoot>
+  </PropertyGroup>
+  <Import Project="$(X17VcpkgRoot)scripts\buildsystems\msbuild\vcpkg.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <TreatWarningAsError>true</TreatWarningAsError>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="models\HypothesisStatus.h" />
+    <ClInclude Include="models\SimulationSettings.h" />
+    <ClInclude Include="models\Workspace.h" />
+    <ClInclude Include="models\X17Hypothesis.h" />
+    <ClInclude Include="controllers\ApplicationController.h" />
+    <ClInclude Include="controllers\DashboardController.h" />
+    <ClInclude Include="controllers\DataExplorerController.h" />
+    <ClInclude Include="controllers\FifthForceController.h" />
+    <ClInclude Include="controllers\ExperimentDesignerController.h" />
+    <ClInclude Include="persistence\ProjectFile.h" />
+    <ClInclude Include="controllers\IpcController.h" />
+    <ClInclude Include="controllers\NavigationController.h" />
+    <ClInclude Include="controllers\NuclearAtlasController.h" />
+    <ClInclude Include="controllers\ParameterSpaceController.h" />
+    <ClInclude Include="controllers\SimulationController.h" />
+    <ClInclude Include="controllers\StatisticalController.h" />
+    <ClInclude Include="controllers\ValidationController.h" />
+    <ClInclude Include="services\BackgroundJob.h" />
+    <ClInclude Include="controllers\X17ParametersController.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="controllers\DashboardController.cpp" />
+    <ClCompile Include="controllers\DataExplorerController.cpp" />
+    <ClCompile Include="controllers\ApplicationController.cpp" />
+    <ClCompile Include="controllers\FifthForceController.cpp" />
+    <ClCompile Include="controllers\IpcController.cpp" />
+    <ClCompile Include="controllers\NavigationController.cpp" />
+    <ClCompile Include="controllers\NuclearAtlasController.cpp" />
+    <ClCompile Include="controllers\ParameterSpaceController.cpp" />
+    <ClCompile Include="controllers\SimulationController.cpp" />
+    <ClCompile Include="controllers\StatisticalController.cpp" />
+    <ClCompile Include="controllers\ValidationController.cpp" />
+    <ClCompile Include="controllers\X17ParametersController.cpp" />
+    <ClCompile Include="persistence\ProjectFile.cpp" />
+    <ClCompile Include="persistence\LocalSettings.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="x17physics.vcxproj">
+      <Project>{0E151950-2744-48CD-A5CA-0F2863F0BE04}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="$(X17VcpkgRoot)scripts\buildsystems\msbuild\vcpkg.targets" />
+</Project>

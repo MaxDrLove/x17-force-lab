@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="X17ForceLab.StatisticalAnalysisPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <StackPanel Style="{StaticResource X17PageRootPanelStyle}">
+            <TextBlock x:Name="PageTitle" Style="{StaticResource X17PageTitleStyle}" />
+            <TextBlock x:Name="PageSubtitle" Style="{StaticResource X17PageSubtitleStyle}" />
+            <Expander Header="Independent replication: freeze a prediction, then test new counts" HorizontalAlignment="Stretch"
+                      AutomationProperties.Name="Independent replication protocol">
+                <StackPanel Spacing="12">
+                    <InfoBar IsOpen="True" IsClosable="False" Severity="Warning" Title="Local freeze, not certified preregistration"
+                             Message="Prepare a count-free protocol JSON with sources, development/replication sample IDs, selections, fixed exposures, hard transfer bounds and minimum signal/background predictions (1-8 channels). Freeze and export it before inspecting new data, then register it externally. The app cannot verify blinding or independence. The protocol and one completed result stay locked for this session; project files do not restore this lock." />
+                    <TextBlock Text="Both directions are tested: excess above background and deficit below the predicted minimum signal. Bonferroni covers all 2 x planned channels, including negative outcomes. No model is refitted. See docs/DATA_FORMAT.md, Independent replication protocol, for the two JSON formats."
+                               TextWrapping="Wrap" />
+                    <TextBox x:Name="ReplicationPlanPathBox" Header="Prediction protocol JSON (no observations)"
+                             AutomationProperties.Name="Replication protocol path" />
+                    <Button x:Name="BrowseReplicationPlanButton" Content="Browse protocol JSON"
+                            AutomationProperties.Name="Browse replication protocol" Click="BrowseReplicationButton_Click" />
+                    <CheckBox x:Name="ReplicationUnseenCheck" Content="I have not inspected the replication counts"
+                              AutomationProperties.Name="Replication counts unseen" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="FreezeReplicationButton" Content="Freeze prediction protocol" Click="FreezeReplicationButton_Click"
+                                AutomationProperties.Name="Freeze replication protocol" />
+                        <Button x:Name="ExportReplicationPlanButton" Content="Export frozen protocol" IsEnabled="False"
+                                Click="ExportReplicationPlanButton_Click" AutomationProperties.Name="Export frozen replication protocol" />
+                    </StackPanel>
+                    <TextBox x:Name="ReplicationDataPathBox" Header="Independent observations JSON (after protocol export)" IsEnabled="False"
+                             AutomationProperties.Name="Replication observations path" />
+                    <Button x:Name="BrowseReplicationDataButton" Content="Browse independent counts" IsEnabled="False"
+                            AutomationProperties.Name="Browse replication observations" Click="BrowseReplicationButton_Click" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="RunReplicationButton" Content="Test independent replication" IsEnabled="False"
+                                Click="RunReplicationButton_Click" AutomationProperties.Name="Test independent replication" />
+                        <Button x:Name="ExportReplicationReportButton" Content="Export replication report" IsEnabled="False"
+                                Click="ExportReplicationReportButton_Click" AutomationProperties.Name="Export replication report" />
+                    </StackPanel>
+                    <InfoBar x:Name="ReplicationErrorInfoBar" IsOpen="False" IsClosable="False" Severity="Error"
+                             Title="Replication unavailable" AutomationProperties.Name="Replication error" />
+                    <TextBlock x:Name="ReplicationStatusText" Text="No protocol frozen. No independent confirmation evaluated."
+                               TextWrapping="Wrap" />
+                    <TextBox x:Name="ReplicationReportBox" Header="Frozen input snapshot and result" IsReadOnly="True"
+                             AcceptsReturn="True" TextWrapping="Wrap" MaxHeight="450" AutomationProperties.Name="Replication report" />
+                </StackPanel>
+            </Expander>
+            <TextBlock Text="Recursive research on published measurements" Style="{StaticResource X17SectionHeaderStyle}" />
+            <InfoBar IsOpen="True" IsClosable="False" Severity="Warning"
+                     Title="Compatibility research, not a proof of X17"
+                     Message="The baseline uses three published masses. Extended exploration audits every bundled record, runs all alternative-family/correlation fits, and sweeps separate published vector-coupling benchmarks. It stops at numerical limits, never at a desired significance. Missing likelihoods and uncertainties are not invented. All outcomes, including null results, are retained. This cannot confirm X17 or a fifth force."
+                     AutomationProperties.Name="Research limitations" />
+            <Expander Header="Published measurements and counter-evidence" HorizontalAlignment="Stretch"
+                      IsExpanded="True" AutomationProperties.Name="Published research sources">
+                <TextBlock x:Name="ResearchSourcesText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+            </Expander>
+            <Border Style="{StaticResource X17CardStyle}">
+                <Grid ColumnSpacing="16" RowSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <NumberBox x:Name="ResearchMinimumBox" Header="Minimum mass (MeV/c²)" Value="15" Minimum="1" Maximum="1000"
+                               AutomationProperties.Name="Research minimum mass" />
+                    <NumberBox x:Name="ResearchMaximumBox" Grid.Column="1" Header="Maximum mass (MeV/c²)" Value="19" Minimum="1" Maximum="1000"
+                               AutomationProperties.Name="Research maximum mass" />
+                    <NumberBox x:Name="ResearchToleranceBox" Grid.Column="2" Header="Numerical tolerance (MeV/c²)" Value="0.0001"
+                               Minimum="0.000001" Maximum="0.1" AutomationProperties.Name="Research tolerance" />
+                    <NumberBox x:Name="ResearchDepthBox" Grid.Row="1" Header="Maximum recursion depth" Value="64" Minimum="1" Maximum="96"
+                               SmallChange="1" AutomationProperties.Name="Research depth limit" />
+                    <NumberBox x:Name="ResearchCorrelationBox" Grid.Row="1" Grid.Column="1" Header="Assumed systematic correlation ρ" Value="0"
+                               Minimum="0" Maximum="1" SmallChange="0.1" AutomationProperties.Name="Research systematic correlation" />
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource X17CardStyle}">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Extended evidence exploration" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock Text="Logarithmic epsilon_e grid for NA64 and FASER, each at its own published benchmark mass and assumptions. epsilon_e = g_e / electric charge; it is not the workspace coupling. Points outside an excluded interval remain undecided, not confirmed or allowed."
+                               TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal" Spacing="16">
+                        <NumberBox x:Name="ResearchCouplingMinimumBox" Header="Minimum epsilon_e" Value="0.00001"
+                                   Minimum="0.00000001" Maximum="1" AutomationProperties.Name="Evidence minimum coupling" />
+                        <NumberBox x:Name="ResearchCouplingMaximumBox" Header="Maximum epsilon_e" Value="0.01"
+                                   Minimum="0.00000001" Maximum="1" AutomationProperties.Name="Evidence maximum coupling" />
+                        <NumberBox x:Name="ResearchCouplingPointsBox" Header="Coupling points per benchmark" Value="121"
+                                   Minimum="2" Maximum="1001" SmallChange="1" AutomationProperties.Name="Evidence coupling points" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="RunResearchButton" Content="Run recursive research and tests"
+                        AutomationProperties.Name="Run recursive research and tests"
+                        Style="{StaticResource AccentButtonStyle}" Click="RunResearchButton_Click" />
+                <Button x:Name="CancelResearchButton" Content="Cancel research" IsEnabled="False"
+                        AutomationProperties.Name="Cancel recursive research" Click="CancelResearchButton_Click" />
+                <Button x:Name="ExportResearchButton" Content="Export research report" IsEnabled="False"
+                        AutomationProperties.Name="Export research report" Click="ExportResearchButton_Click" />
+            </StackPanel>
+            <ProgressBar x:Name="ResearchProgress" Minimum="0" Maximum="100" AutomationProperties.Name="Research progress" />
+            <InfoBar x:Name="ResearchErrorInfoBar" IsOpen="False" IsClosable="False" Severity="Error"
+                     Title="Research unavailable" AutomationProperties.Name="Research error" />
+            <TextBlock x:Name="ResearchSummaryText" Text="Research not run." TextWrapping="Wrap"
+                       Style="{StaticResource SubtitleTextBlockStyle}" />
+            <TextBlock x:Name="EvidenceSummaryText" Text="Extended evidence exploration not run." TextWrapping="Wrap" />
+            <Expander Header="Research report, tests and recursive trace" HorizontalAlignment="Stretch" IsExpanded="True">
+                <TextBox x:Name="ResearchReportBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" MaxHeight="450"
+                         AutomationProperties.Name="Recursive research report" />
+            </Expander>
+            <Expander Header="Test observed signal and control counts" HorizontalAlignment="Stretch"
+                      AutomationProperties.Name="Observed on-off analysis">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Use two prespecified independent Poisson regions, with negligible signal in the control. Enter actual integer counts (total at most 1024), not fitted or weighted yields. A transfer margin is a hard upper bound, not a standard deviation."
+                               TextWrapping="Wrap" />
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" /><ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" /><ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <NumberBox x:Name="ObservedOnBox" Header="Signal-region count" AutomationProperties.Name="Observed on count" />
+                        <NumberBox x:Name="ObservedOffBox" Grid.Column="1" Header="Control count" AutomationProperties.Name="Observed off count" />
+                        <NumberBox x:Name="ObservedTransferBox" Grid.Column="2" Header="Background ratio (on/off)" AutomationProperties.Name="Observed on-off transfer" />
+                        <NumberBox x:Name="ObservedMarginBox" Grid.Column="3" Header="Upper margin (%)" Value="0" AutomationProperties.Name="Observed transfer margin" />
+                    </Grid>
+                    <Button Content="Test observed excess" AutomationProperties.Name="Test observed excess" Click="ObservedOnOffButton_Click" />
+                    <InfoBar x:Name="OnOffError" Severity="Error" IsOpen="False" IsClosable="False" Title="Count comparison unavailable" />
+                    <TextBox x:Name="OnOffReportBox" Header="Last calculated count comparison" IsReadOnly="True" AcceptsReturn="True"
+                             TextWrapping="Wrap" AutomationProperties.Name="Observed on-off result" />
+                </StackPanel>
+            </Expander>
+            <TextBlock Text="Joint binned-spectrum search" Style="{StaticResource X17SectionHeaderStyle}" />
+            <InfoBar IsOpen="True" IsClosable="False" Severity="Warning" Title="A peak is not particle identification"
+                     Message="Import 2-8 sourced, disjoint count spectra with independent systematics. Use the original Gaussian/exponential model, or supply true-bin signal/background predictions and a detector-response matrix (format 1.1). Each channel has a separate nonnegative signal strength. Matrix and template shapes are fixed: their calibration statistics, shape uncertainty and shared covariance are not propagated. Sources are retained, not authenticated. No real spectra are bundled; the grid-global test cannot identify X17 or prove a fifth force." />
+            <Border Style="{StaticResource X17CardStyle}">
+                <StackPanel Spacing="12">
+                    <TextBox x:Name="GlobalFitPathBox" Header="Joint-fit dataset JSON path (format 1.0 / 1.1)"
+                             AutomationProperties.Name="Joint fit JSON path" />
+                    <Button x:Name="BrowseGlobalFitButton" Content="Browse spectra JSON"
+                            AutomationProperties.Name="Browse joint fit JSON" Click="BrowseGlobalFitButton_Click" />
+                    <Grid ColumnSpacing="16" RowSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <NumberBox x:Name="GlobalFitMinimumBox" Header="Minimum mass (MeV/c²)" Value="15"
+                                   AutomationProperties.Name="Joint fit minimum mass" />
+                        <NumberBox x:Name="GlobalFitMaximumBox" Grid.Column="1" Header="Maximum mass (MeV/c²)" Value="19"
+                                   AutomationProperties.Name="Joint fit maximum mass" />
+                        <NumberBox x:Name="GlobalFitMassPointsBox" Grid.Column="2" Header="Prespecified mass grid points" Value="9"
+                                   Minimum="2" Maximum="101" SmallChange="1" AutomationProperties.Name="Joint fit mass points" />
+                        <NumberBox x:Name="GlobalFitToysBox" Grid.Row="1" Header="Null pseudo-experiments" Value="100"
+                                   Minimum="1" Maximum="10000" SmallChange="1" AutomationProperties.Name="Joint fit toys" />
+                        <NumberBox x:Name="GlobalFitSeedBox" Grid.Row="1" Grid.Column="1" Header="Random seed" Value="17"
+                                   Minimum="0" Maximum="9007199254740991" SmallChange="1" AutomationProperties.Name="Joint fit seed" />
+                    </Grid>
+                    <TextBlock Text="All five relative uncertainties and a model basis are required. Response-folded models need a signal template at every requested mass: no interpolation, extrapolation or renormalization of detector losses. Only signal-efficiency/background-normalization uncertainties are supported for fixed templates; energy/angle/resolution entries must be explicitly zero. Calibration samples must be declared separate. At most 200,000 fits and 200,000 response cells. See docs/DATA_FORMAT.md."
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="RunGlobalFitButton" Content="Import and run joint spectrum search"
+                        AutomationProperties.Name="Run joint spectrum search" Style="{StaticResource AccentButtonStyle}"
+                        Click="RunGlobalFitButton_Click" />
+                <Button x:Name="CancelGlobalFitButton" Content="Cancel joint search" IsEnabled="False"
+                        AutomationProperties.Name="Cancel joint spectrum search" Click="CancelGlobalFitButton_Click" />
+                <Button x:Name="ExportGlobalFitButton" Content="Export joint search report" IsEnabled="False"
+                        AutomationProperties.Name="Export joint spectrum report" Click="ExportGlobalFitButton_Click" />
+            </StackPanel>
+            <ProgressBar x:Name="GlobalFitProgress" Minimum="0" Maximum="100" AutomationProperties.Name="Joint fit progress" />
+            <InfoBar x:Name="GlobalFitErrorInfoBar" IsOpen="False" IsClosable="False" Severity="Error"
+                     Title="Joint fit unavailable" AutomationProperties.Name="Joint fit error" />
+            <TextBlock x:Name="GlobalFitSummaryText" Text="Joint spectrum search not run. Import actual count spectra; no confirmation is established."
+                       TextWrapping="Wrap" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <Expander Header="Joint likelihood, calibration and complete input snapshot" IsExpanded="True" HorizontalAlignment="Stretch">
+                <TextBox x:Name="GlobalFitReportBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" MaxHeight="450"
+                         AutomationProperties.Name="Joint spectrum report" />
+            </Expander>
+            <InfoBar
+                x:Name="StatisticsCautionInfoBar"
+                IsOpen="True"
+                IsClosable="False"
+                Title="Illustrative, single-bin analysis"
+                Message="Inputs are examples, not data. The p-value is an exact one-sided local Poisson tail for a prespecified count and fixed background. Seeded pseudo-experiments estimate rejection rates for these fixed Poisson models only; they do not include nuisance parameters, systematics or look-elsewhere corrections, which are handled only by the binned peak search further down this page. No sigma conversion is made in this single-bin section."
+                AutomationProperties.Name="Statistical limitations" />
+            <TextBlock Text="Poisson counting inputs" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <Grid ColumnSpacing="16" RowSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <NumberBox
+                        x:Name="ObservedCountBox"
+                        Header="Observed events"
+                        Value="12"
+                        Minimum="0"
+                        Maximum="1000000000"
+                        SmallChange="1"
+                        AutomationProperties.Name="Observed events" />
+                    <NumberBox
+                        x:Name="BackgroundMeanBox"
+                        Grid.Column="1"
+                        Header="Fixed background expectation"
+                        Value="9"
+                        Minimum="0"
+                        Maximum="1000000000"
+                        SmallChange="0.1"
+                        AutomationProperties.Name="Background expectation" />
+                    <NumberBox
+                        x:Name="SignalMeanBox"
+                        Grid.Row="1"
+                        Header="Fixed signal expectation"
+                        Value="3"
+                        Minimum="0"
+                        Maximum="1000000000"
+                        SmallChange="0.1"
+                        AutomationProperties.Name="Signal expectation" />
+                </Grid>
+            </Border>
+            <Button
+                x:Name="EvaluateButton"
+                Content="Evaluate fixed-count hypotheses"
+                Style="{StaticResource AccentButtonStyle}"
+                AutomationProperties.Name="Evaluate Poisson hypotheses"
+                Click="EvaluateButton_Click" />
+            <InfoBar
+                x:Name="StatisticsErrorInfoBar"
+                IsOpen="False"
+                IsClosable="False"
+                Severity="Error"
+                Title="Statistical analysis unavailable"
+                AutomationProperties.Name="Statistical analysis error" />
+            <TextBlock
+                x:Name="StatisticsSummaryText"
+                Style="{StaticResource SubtitleTextBlockStyle}"
+                Text="No analysis has been run." />
+            <TextBlock
+                x:Name="StatisticsDetailsText"
+                Style="{StaticResource X17MetricNoteStyle}" />
+            <TextBlock Text="Pseudo-experiment power estimate" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <Grid ColumnSpacing="16" RowSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <NumberBox
+                        x:Name="NominalSignificanceBox"
+                        Header="Nominal one-sided local significance"
+                        Value="0.05"
+                        Minimum="0.000001"
+                        Maximum="0.999999"
+                        SmallChange="0.01"
+                        AutomationProperties.Name="Nominal local significance" />
+                    <NumberBox
+                        x:Name="PseudoExperimentCountBox"
+                        Grid.Column="1"
+                        Header="Pseudo-experiments per hypothesis"
+                        Value="10000"
+                        Minimum="1"
+                        Maximum="10000000"
+                        SmallChange="1000"
+                        AutomationProperties.Name="Pseudo-experiment count" />
+                    <NumberBox
+                        x:Name="PseudoExperimentSeedBox"
+                        Grid.Row="1"
+                        Header="Random seed"
+                        Value="17"
+                        Minimum="0"
+                        Maximum="9007199254740991"
+                        SmallChange="1"
+                        AutomationProperties.Name="Pseudo-experiment random seed" />
+                </Grid>
+            </Border>
+            <Button
+                x:Name="RunPseudoExperimentsButton"
+                Content="Run seeded pseudo-experiments"
+                Style="{StaticResource AccentButtonStyle}"
+                AutomationProperties.Name="Run seeded pseudo-experiments"
+                Click="RunPseudoExperimentsButton_Click" />
+            <Button x:Name="CancelPseudoExperimentsButton" Content="Cancel pseudo-experiments"
+                    IsEnabled="False" AutomationProperties.Name="Cancel pseudo-experiments"
+                    Click="CancelPseudoExperimentsButton_Click" />
+            <ProgressBar x:Name="PseudoExperimentProgress" Minimum="0" Maximum="100"
+                         AutomationProperties.Name="Pseudo-experiment progress" />
+            <InfoBar
+                x:Name="PseudoExperimentErrorInfoBar"
+                IsOpen="False"
+                IsClosable="False"
+                Severity="Error"
+                Title="Pseudo-experiment analysis unavailable"
+                AutomationProperties.Name="Pseudo-experiment analysis error" />
+            <TextBlock
+                x:Name="PseudoExperimentSummaryText"
+                Style="{StaticResource SubtitleTextBlockStyle}"
+                Text="No pseudo-experiments have been run." />
+            <TextBlock
+                x:Name="PseudoExperimentDetailsText"
+                Style="{StaticResource X17MetricNoteStyle}" />
+            <TextBlock Text="Profile likelihood and interval inference" Style="{StaticResource X17SectionHeaderStyle}" />
+            <InfoBar IsOpen="True" IsClosable="False" Title="Different inferential questions"
+                Message="The profile statistic includes only an optional Gaussian background-normalization constraint; it is not converted to sigma. The Garwood interval covers the total Poisson mean. The Bayesian interval is for the total rate per exposure unit, using an explicit proper Gamma prior, not a background-subtracted signal."
+                AutomationProperties.Name="Inference assumptions" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <Grid ColumnSpacing="16" RowSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <NumberBox x:Name="BackgroundDeviationBox" Header="Background standard deviation (events)"
+                               Value="0" Minimum="0" Maximum="1000000"
+                               AutomationProperties.Name="Background standard deviation" />
+                    <NumberBox x:Name="IntervalProbabilityBox" Grid.Column="1" Header="Interval probability"
+                               Value="0.95" Minimum="0.001" Maximum="0.999"
+                               AutomationProperties.Name="Interval probability" />
+                    <NumberBox x:Name="PriorShapeBox" Grid.Row="1" Header="Gamma prior shape"
+                               Value="1" Minimum="0.001" Maximum="100000"
+                               AutomationProperties.Name="Gamma prior shape" />
+                    <NumberBox x:Name="PriorRateBox" Grid.Row="1" Grid.Column="1" Header="Gamma prior rate (exposure units)"
+                               Value="1" Minimum="0.001" Maximum="100000"
+                               AutomationProperties.Name="Gamma prior rate" />
+                    <NumberBox x:Name="ExposureBox" Grid.Row="2" Header="Exposure (user-defined units)"
+                               Value="1" Minimum="0.001" Maximum="100000"
+                               AutomationProperties.Name="Poisson exposure" />
+                </Grid>
+            </Border>
+            <Button Content="Evaluate profile and posterior" Click="EvaluateInferenceButton_Click"
+                    AutomationProperties.Name="Evaluate profile and posterior" />
+            <InfoBar x:Name="InferenceErrorInfoBar" IsOpen="False" IsClosable="False" Severity="Error"
+                     Title="Inference unavailable" AutomationProperties.Name="Inference error" />
+            <TextBlock x:Name="InferenceSummaryText" Text="No interval inference has been run."
+                       Style="{StaticResource X17MetricNoteStyle}" />
+            <TextBlock Text="Binned peak search with systematic uncertainties" Style="{StaticResource X17SectionHeaderStyle}" />
+            <InfoBar IsOpen="True" IsClosable="False" Title="User-defined model, not experimental data"
+                Message="Every model value and uncertainty below is a hypothesis you supply. Counts are USER INPUT unless generated here, in which case they are SIMULATION. Each nuisance (energy scale, angular scale, resolution, efficiency, background normalization) has a unit Gaussian constraint and a log-normal response (1 + delta)^theta; 0 % fixes it. Asymptotic p-values rely on Wilks/Chernoff conditions; check them with pseudo-experiments. A Z value is only quoted as the one-sided Gaussian equivalent of a computed p-value."
+                AutomationProperties.Name="Peak search assumptions" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <Grid ColumnSpacing="16" RowSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <NumberBox x:Name="PeakMinimumMassBox" Header="Minimum mass (MeV/c²)" Value="10" Minimum="0" Maximum="100000"
+                               AutomationProperties.Name="Peak search minimum mass" />
+                    <NumberBox x:Name="PeakMaximumMassBox" Grid.Column="1" Header="Maximum mass (MeV/c²)" Value="30" Minimum="0" Maximum="100000"
+                               AutomationProperties.Name="Peak search maximum mass" />
+                    <NumberBox x:Name="PeakBinCountBox" Grid.Column="2" Header="Number of bins" Value="40" Minimum="1" Maximum="1000"
+                               SmallChange="1" AutomationProperties.Name="Peak search bin count" />
+                    <NumberBox x:Name="PeakMassBox" Grid.Row="1" Header="Hypothesised peak mass (MeV/c²)" Value="17" Minimum="0" Maximum="100000"
+                               AutomationProperties.Name="Hypothesised peak mass" />
+                    <NumberBox x:Name="PeakResolutionBox" Grid.Row="1" Grid.Column="1" Header="Mass resolution σ (MeV/c²)" Value="0.5"
+                               Minimum="0" Maximum="100000" AutomationProperties.Name="Peak mass resolution" />
+                    <NumberBox x:Name="PeakOpeningAngleBox" Grid.Row="1" Grid.Column="2" Header="Reference opening angle (degrees)" Value="140"
+                               Minimum="0" Maximum="180" AutomationProperties.Name="Reference opening angle" />
+                    <NumberBox x:Name="PeakSignalBox" Grid.Row="2" Header="Expected signal events (μ = 1)" Value="30" Minimum="0" Maximum="1000000000000"
+                               AutomationProperties.Name="Expected signal events" />
+                    <NumberBox x:Name="PeakBackgroundBox" Grid.Row="2" Grid.Column="1" Header="Expected background events in range" Value="400"
+                               Minimum="0" Maximum="1000000000000" AutomationProperties.Name="Expected background events" />
+                    <NumberBox x:Name="PeakSlopeBox" Grid.Row="2" Grid.Column="2" Header="Background slope k in exp(−k m) (per MeV/c²)" Value="0.05"
+                               Minimum="-1000" Maximum="1000" AutomationProperties.Name="Background slope" />
+                    <NumberBox x:Name="EnergyScaleUncertaintyBox" Grid.Row="3" Header="Energy scale uncertainty (%)" Value="1" Minimum="0" Maximum="100"
+                               AutomationProperties.Name="Energy scale uncertainty" />
+                    <NumberBox x:Name="AngularScaleUncertaintyBox" Grid.Row="3" Grid.Column="1" Header="Angular scale uncertainty (%)" Value="0" Minimum="0" Maximum="100"
+                               AutomationProperties.Name="Angular scale uncertainty" />
+                    <NumberBox x:Name="ResolutionUncertaintyBox" Grid.Row="3" Grid.Column="2" Header="Resolution uncertainty (%)" Value="5" Minimum="0" Maximum="100"
+                               AutomationProperties.Name="Resolution uncertainty" />
+                    <NumberBox x:Name="EfficiencyUncertaintyBox" Grid.Row="4" Header="Efficiency uncertainty (%)" Value="5" Minimum="0" Maximum="100"
+                               AutomationProperties.Name="Efficiency uncertainty" />
+                    <NumberBox x:Name="BackgroundNormalizationUncertaintyBox" Grid.Row="4" Grid.Column="1" Header="Background normalization uncertainty (%)"
+                               Value="3" Minimum="0" Maximum="100" AutomationProperties.Name="Background normalization uncertainty" />
+                </Grid>
+            </Border>
+            <TextBox x:Name="PeakCountsBox" Header="Observed counts per bin (non-negative integers separated by commas)"
+                     AcceptsReturn="True" TextWrapping="Wrap" MinHeight="64"
+                     PlaceholderText="Enter one count per bin, or generate SIMULATION pseudo-data below"
+                     AutomationProperties.Name="Observed counts per bin" TextChanged="PeakCountsBox_TextChanged" />
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <NumberBox x:Name="InjectedSignalStrengthBox" Header="Injected signal strength μ (pseudo-data)" Value="1" Minimum="0" Maximum="1000"
+                           AutomationProperties.Name="Injected signal strength" />
+                <NumberBox x:Name="PseudoDataSeedBox" Grid.Column="1" Header="Pseudo-data seed" Value="17" Minimum="0" Maximum="9007199254740991"
+                           SmallChange="1" AutomationProperties.Name="Pseudo-data seed" />
+                <Button x:Name="GeneratePeakDataButton" Grid.Column="2" VerticalAlignment="Bottom" Content="Generate SIMULATION pseudo-data"
+                        AutomationProperties.Name="Generate peak-search pseudo-data" Click="GeneratePeakDataButton_Click" />
+            </Grid>
+            <TextBlock x:Name="PeakCountsProvenanceText" Style="{StaticResource X17MetricNoteStyle}"
+                       Text="No counts entered. Typed counts are USER INPUT." />
+            <Button x:Name="FitPeakButton" Content="Fit signal strength with systematics" Style="{StaticResource AccentButtonStyle}"
+                    AutomationProperties.Name="Fit signal strength with systematics" Click="FitPeakButton_Click" />
+            <InfoBar x:Name="PeakSearchErrorInfoBar" IsOpen="False" IsClosable="False" Severity="Error"
+                     Title="Peak search unavailable" AutomationProperties.Name="Peak search error" />
+            <TextBlock x:Name="PeakFitSummaryText" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap"
+                       Text="No peak-search fit has been run." />
+            <TextBlock x:Name="PeakFitDetailsText" Style="{StaticResource X17MetricNoteStyle}" />
+            <TextBlock Text="Likelihood scans and pseudo-experiments" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <Grid ColumnSpacing="16" RowSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <NumberBox x:Name="ScanMaximumBox" Header="Scan maximum μ" Value="3" Minimum="0" Maximum="1000000"
+                               AutomationProperties.Name="Scan maximum signal strength" />
+                    <NumberBox x:Name="ScanPointsBox" Grid.Column="1" Header="Scan points" Value="61" Minimum="2" Maximum="1000" SmallChange="1"
+                               AutomationProperties.Name="Scan points" />
+                    <NumberBox x:Name="QuadratureOrderBox" Grid.Column="2" Header="Gauss–Hermite order per nuisance" Value="5" Minimum="2" Maximum="20"
+                               SmallChange="1" AutomationProperties.Name="Gauss-Hermite order" />
+                    <NumberBox x:Name="PeakToyCountBox" Grid.Row="1" Header="Pseudo-experiments" Value="500" Minimum="1" Maximum="1000000"
+                               SmallChange="100" AutomationProperties.Name="Peak search pseudo-experiments" />
+                    <NumberBox x:Name="PeakToySeedBox" Grid.Row="1" Grid.Column="1" Header="Pseudo-experiment seed" Value="29" Minimum="0"
+                               Maximum="9007199254740991" SmallChange="1" AutomationProperties.Name="Peak search pseudo-experiment seed" />
+                    <NumberBox x:Name="LeeMinimumMassBox" Grid.Row="2" Header="Look-elsewhere minimum mass (MeV/c²)" Value="12" Minimum="0" Maximum="100000"
+                               AutomationProperties.Name="Look-elsewhere minimum mass" />
+                    <NumberBox x:Name="LeeMaximumMassBox" Grid.Row="2" Grid.Column="1" Header="Look-elsewhere maximum mass (MeV/c²)" Value="28" Minimum="0" Maximum="100000"
+                               AutomationProperties.Name="Look-elsewhere maximum mass" />
+                    <NumberBox x:Name="LeeMassPointsBox" Grid.Row="2" Grid.Column="2" Header="Mass points" Value="33" Minimum="2" Maximum="1000" SmallChange="1"
+                               AutomationProperties.Name="Look-elsewhere mass points" />
+                </Grid>
+            </Border>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="ScanLikelihoodButton" Content="Scan likelihood" AutomationProperties.Name="Scan signal-strength likelihood"
+                        Click="ScanLikelihoodButton_Click" />
+                <Button x:Name="RunPeakToysButton" Content="Run background-only pseudo-experiments"
+                        AutomationProperties.Name="Run background-only pseudo-experiments" Click="RunPeakToysButton_Click" />
+                <Button x:Name="RunLookElsewhereButton" Content="Run look-elsewhere scan" AutomationProperties.Name="Run look-elsewhere scan"
+                        Click="RunLookElsewhereButton_Click" />
+                <Button x:Name="CancelPeakJobButton" Content="Cancel" IsEnabled="False" AutomationProperties.Name="Cancel peak-search calculation"
+                        Click="CancelPeakJobButton_Click" />
+            </StackPanel>
+            <ProgressBar x:Name="PeakJobProgress" Minimum="0" Maximum="100" AutomationProperties.Name="Peak search progress" />
+            <InfoBar x:Name="PeakJobErrorInfoBar" IsOpen="False" IsClosable="False" Severity="Error"
+                     Title="Peak-search calculation unavailable" AutomationProperties.Name="Peak-search calculation error" />
+            <TextBlock x:Name="PeakJobSummaryText" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap"
+                       Text="No scan or pseudo-experiments have been run." />
+            <TextBlock x:Name="PeakJobDetailsText" Style="{StaticResource X17MetricNoteStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <Canvas x:Name="PeakJobCanvas" Height="380" Background="Transparent"
+                        AutomationProperties.Name="Peak search chart"
+                        SizeChanged="PeakJobCanvas_SizeChanged" PointerMoved="PeakJobCanvas_PointerMoved" />
+            </Border>
+            <TextBlock x:Name="PeakJobTooltipText" Style="{StaticResource X17MetricNoteStyle}"
+                       Text="Run a scan or pseudo-experiments, then hover over the chart to read values." />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="ExportPeakJobCsvButton" Content="Export CSV" IsEnabled="False"
+                        AutomationProperties.Name="Export peak search chart CSV" Click="ExportPeakJobCsvButton_Click" />
+                <Button x:Name="ExportPeakJobSvgButton" Content="Export SVG" IsEnabled="False"
+                        AutomationProperties.Name="Export peak search chart SVG" Click="ExportPeakJobSvgButton_Click" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

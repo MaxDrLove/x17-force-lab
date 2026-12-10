@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Catch2 unit / physics tests. Catch2 is provided by vcpkg (manifest mode, see vcpkg.json at the repository root). -->
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{555EDB2F-8315-49F9-A13C-8C09437D000E}</ProjectGuid>
+    <RootNamespace>x17tests</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <!-- Set after Microsoft.Cpp.Default.props, which imports Directory.Build.props (defines X17RepoRoot). -->
+  <PropertyGroup Label="Vcpkg">
+    <VcpkgEnableManifest>true</VcpkgEnableManifest>
+    <VcpkgManifestRoot>$(X17RepoRoot)</VcpkgManifestRoot>
+    <VcpkgInstalledDir>$(X17RepoRoot)vcpkg_installed\</VcpkgInstalledDir>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset Condition="'$(DefaultPlatformToolset)' != ''">$(DefaultPlatformToolset)</PlatformToolset>
+    <PlatformToolset Condition="'$(PlatformToolset)' == ''">v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)' == 'Debug'">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)' == 'Release'">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(X17RepoRoot)msbuild\X17.Cpp.props" />
+  </ImportGroup>
+  <!-- vcpkg MSBuild integration shipped with Visual Studio (VS_VCPKG / VCPKG_ROOT override the default location). -->
+  <PropertyGroup>
+    <X17VcpkgRoot Condition="'$(X17VcpkgRoot)' == '' and '$(VCPKG_ROOT)' != ''">$(VCPKG_ROOT)\</X17VcpkgRoot>
+    <X17VcpkgRoot Condition="'$(X17VcpkgRoot)' == ''">$(VsInstallRoot)\VC\vcpkg\</X17VcpkgRoot>
+  </PropertyGroup>
+  <Import Project="$(X17VcpkgRoot)scripts\buildsystems\msbuild\vcpkg.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <TreatWarningAsError>true</TreatWarningAsError>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <!-- Catch2's main() lives in lib\manual-link (not auto-linked by vcpkg). -->
+  <ItemDefinitionGroup Condition="'$(Configuration)' == 'Debug'">
+    <Link>
+      <AdditionalDependencies>Catch2Maind.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)' == 'Release'">
+    <Link>
+      <AdditionalDependencies>Catch2Main.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="physics\FourVectorTests.cpp" />
+    <ClCompile Include="physics\YukawaPotentialTests.cpp" />
+    <ClCompile Include="physics\InteractionRangeTests.cpp" />
+    <ClCompile Include="physics\IPCModelTests.cpp" />
+    <ClCompile Include="physics\TwoBodyDecayTests.cpp" />
+    <ClCompile Include="physics\DecayModelTests.cpp" />
+    <ClCompile Include="simulation\MonteCarloTests.cpp" />
+    <ClCompile Include="simulation\SpinDetectorTests.cpp" />
+    <ClCompile Include="statistics\StatisticalEngineTests.cpp" />
+    <ClCompile Include="statistics\SystematicsTests.cpp" />
+    <ClCompile Include="statistics\MassResearchTests.cpp" />
+    <ClCompile Include="statistics\GlobalFitTests.cpp" />
+    <ClCompile Include="statistics\ReplicationTests.cpp" />
+    <ClCompile Include="optimization\ParameterSpaceExplorerTests.cpp" />
+    <ClCompile Include="optimization\ExperimentDesignerTests.cpp" />
+    <ClCompile Include="data\NuclearAtlasTests.cpp" />
+    <ClCompile Include="data\ProjectFileTests.cpp" />
+    <ClCompile Include="diagnostics\DiagnosticsTests.cpp" />
+    <ClCompile Include="core\LoggerTests.cpp" />
+    <ClCompile Include="unit\ControllerTests.cpp" />
+    <ClCompile Include="unit\UnitsTests.cpp" />
+    <ClCompile Include="visualization\ChartTests.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\src\x17physics.vcxproj">
+      <Project>{0E151950-2744-48CD-A5CA-0F2863F0BE04}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\src\x17app.vcxproj">
+      <Project>{AA8B0508-28C2-4D56-9415-10E3D64D93AD}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="$(X17VcpkgRoot)scripts\buildsystems\msbuild\vcpkg.targets" />
+</Project>

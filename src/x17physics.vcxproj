@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Scientific engine: core types, physics, utilities. Pure ISO C++23, no WinUI dependency. -->
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{0E151950-2744-48CD-A5CA-0F2863F0BE04}</ProjectGuid>
+    <RootNamespace>x17physics</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Vcpkg">
+    <VcpkgEnableManifest>true</VcpkgEnableManifest>
+    <VcpkgManifestRoot>$(X17RepoRoot)</VcpkgManifestRoot>
+    <VcpkgInstalledDir>$(X17RepoRoot)vcpkg_installed\</VcpkgInstalledDir>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset Condition="'$(DefaultPlatformToolset)' != ''">$(DefaultPlatformToolset)</PlatformToolset>
+    <PlatformToolset Condition="'$(PlatformToolset)' == ''">v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)' == 'Debug'">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)' == 'Release'">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(X17RepoRoot)msbuild\X17.Cpp.props" />
+  </ImportGroup>
+  <PropertyGroup>
+    <X17VcpkgRoot Condition="'$(X17VcpkgRoot)' == '' and '$(VCPKG_ROOT)' != ''">$(VCPKG_ROOT)\</X17VcpkgRoot>
+    <X17VcpkgRoot Condition="'$(X17VcpkgRoot)' == ''">$(VsInstallRoot)\VC\vcpkg\</X17VcpkgRoot>
+  </PropertyGroup>
+  <Import Project="$(X17VcpkgRoot)scripts\buildsystems\msbuild\vcpkg.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <TreatWarningAsError>true</TreatWarningAsError>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="core\Logger.h" />
+    <ClInclude Include="core\Namespaces.h" />
+    <ClInclude Include="core\Provenance.h" />
+    <ClInclude Include="core\Units.h" />
+    <ClInclude Include="core\Validation.h" />
+    <ClInclude Include="core\Version.h" />
+    <ClInclude Include="data\NuclearAtlas.h" />
+    <ClInclude Include="data\EvidenceCatalogue.h" />
+    <ClInclude Include="diagnostics\PhysicsConsistencyEngine.h" />
+    <ClInclude Include="diagnostics\ValidationSuite.h" />
+    <ClInclude Include="physics\Constants.h" />
+    <ClInclude Include="physics\DecayModel.h" />
+    <ClInclude Include="physics\FourVector.h" />
+    <ClInclude Include="physics\ForceMediator.h" />
+    <ClInclude Include="physics\InteractionRange.h" />
+    <ClInclude Include="physics\IPCModel.h" />
+    <ClInclude Include="physics\Particle.h" />
+    <ClInclude Include="physics\PhysicsError.h" />
+    <ClInclude Include="physics\TwoBodyDecay.h" />
+    <ClInclude Include="physics\YukawaPotential.h" />
+    <ClInclude Include="physics\Vector3.h" />
+    <ClInclude Include="physics\X17Model.h" />
+    <ClInclude Include="simulation\DetectorModel.h" />
+    <ClInclude Include="simulation\EventObservables.h" />
+    <ClInclude Include="simulation\Experiment.h" />
+    <ClInclude Include="simulation\MonteCarloEngine.h" />
+    <ClInclude Include="statistics\StatisticalEngine.h" />
+    <ClInclude Include="statistics\OnOffPower.h" />
+    <ClInclude Include="statistics\Systematics.h" />
+    <ClInclude Include="statistics\MassResearch.h" />
+    <ClInclude Include="statistics\EvidenceResearch.h" />
+    <ClInclude Include="statistics\GlobalFit.h" />
+    <ClInclude Include="statistics\ReplicationTest.h" />
+    <ClInclude Include="optimization\ParameterSpaceExplorer.h" />
+    <ClInclude Include="optimization\ExperimentDesigner.h" />
+    <ClInclude Include="visualization\Chart.h" />
+    <ClInclude Include="utils\FloatCompare.h" />
+    <ClInclude Include="utils\Format.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="core\Logger.cpp" />
+    <ClCompile Include="core\Version.cpp" />
+    <ClCompile Include="data\NuclearAtlas.cpp" />
+    <ClCompile Include="data\EvidenceCatalogue.cpp" />
+    <ClCompile Include="diagnostics\PhysicsConsistencyEngine.cpp" />
+    <ClCompile Include="diagnostics\ValidationSuite.cpp" />
+    <ClCompile Include="physics\DecayModel.cpp" />
+    <ClCompile Include="physics\FourVector.cpp" />
+    <ClCompile Include="physics\X17Model.cpp" />
+    <ClCompile Include="physics\YukawaPotential.cpp" />
+    <ClCompile Include="physics\InteractionRange.cpp" />
+    <ClCompile Include="physics\IPCModel.cpp" />
+    <ClCompile Include="physics\TwoBodyDecay.cpp" />
+    <ClCompile Include="simulation\DetectorModel.cpp" />
+    <ClCompile Include="simulation\EventObservables.cpp" />
+    <ClCompile Include="simulation\Experiment.cpp" />
+    <ClCompile Include="simulation\MonteCarloEngine.cpp" />
+    <ClCompile Include="statistics\StatisticalEngine.cpp" />
+    <ClCompile Include="statistics\OnOffPower.cpp" />
+    <ClCompile Include="statistics\Systematics.cpp" />
+    <ClCompile Include="statistics\MassResearch.cpp" />
+    <ClCompile Include="statistics\EvidenceResearch.cpp" />
+    <ClCompile Include="statistics\GlobalFit.cpp" />
+    <ClCompile Include="statistics\ReplicationTest.cpp" />
+    <ClCompile Include="optimization\ParameterSpaceExplorer.cpp" />
+    <ClCompile Include="optimization\ExperimentDesigner.cpp" />
+    <ClCompile Include="visualization\Chart.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="$(X17VcpkgRoot)scripts\buildsystems\msbuild\vcpkg.targets" />
+</Project>

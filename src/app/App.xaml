@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application
+    x:Class="X17ForceLab.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!--
+                Scientific palette (spec "VISUAL STYLE"). Colour is never the only carrier of meaning:
+                every coloured element is accompanied by a text label (e.g. HYPOTHETICAL, SIMULATION).
+            -->
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="X17StandardModelBrush" Color="#005FB8" />
+                    <SolidColorBrush x:Key="X17DataBrush" Color="#00727F" />
+                    <SolidColorBrush x:Key="X17HypothesisBrush" Color="#6B2FBA" />
+                    <SolidColorBrush x:Key="X17UncertaintyBrush" Color="#B54A00" />
+                    <SolidColorBrush x:Key="X17ExclusionBrush" Color="#C42B1C" />
+                    <SolidColorBrush x:Key="X17CompatibleBrush" Color="#0F7B0F" />
+                    <SolidColorBrush x:Key="X17NeutralBrush" Color="#5F5F5F" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="X17StandardModelBrush" Color="#60CDFF" />
+                    <SolidColorBrush x:Key="X17DataBrush" Color="#5CE1E6" />
+                    <SolidColorBrush x:Key="X17HypothesisBrush" Color="#C4A7FF" />
+                    <SolidColorBrush x:Key="X17UncertaintyBrush" Color="#FFB86C" />
+                    <SolidColorBrush x:Key="X17ExclusionBrush" Color="#FF99A4" />
+                    <SolidColorBrush x:Key="X17CompatibleBrush" Color="#6CCB5F" />
+                    <SolidColorBrush x:Key="X17NeutralBrush" Color="#C5C5C5" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="X17StandardModelBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="X17DataBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="X17HypothesisBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="X17UncertaintyBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="X17ExclusionBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="X17CompatibleBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="X17NeutralBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+
+            <!-- Page layout -->
+            <Thickness x:Key="X17PagePadding">36,24,36,36</Thickness>
+            <x:Double x:Key="X17PageMaxWidth">1200</x:Double>
+
+            <Style x:Key="X17PageRootPanelStyle" TargetType="StackPanel">
+                <Setter Property="Padding" Value="{StaticResource X17PagePadding}" />
+                <Setter Property="Spacing" Value="16" />
+                <Setter Property="MaxWidth" Value="{StaticResource X17PageMaxWidth}" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+            </Style>
+
+            <!-- Semi-transparent card with subtle border and standard Windows 11 corner radius. -->
+            <Style x:Key="X17CardStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="{StaticResource OverlayCornerRadius}" />
+                <Setter Property="Padding" Value="16" />
+            </Style>
+
+            <Style x:Key="X17PageTitleStyle" TargetType="TextBlock" BasedOn="{StaticResource TitleTextBlockStyle}">
+                <Setter Property="Margin" Value="0,0,0,0" />
+            </Style>
+
+            <Style x:Key="X17PageSubtitleStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+
+            <Style x:Key="X17SectionHeaderStyle" TargetType="TextBlock" BasedOn="{StaticResource SubtitleTextBlockStyle}">
+                <Setter Property="Margin" Value="0,8,0,0" />
+            </Style>
+
+            <Style x:Key="X17MetricLabelStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+            </Style>
+
+            <Style x:Key="X17MetricValueStyle" TargetType="TextBlock" BasedOn="{StaticResource SubtitleTextBlockStyle}">
+                <Setter Property="IsTextSelectionEnabled" Value="True" />
+            </Style>
+
+            <Style x:Key="X17MetricNoteStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+
+            <!-- Provenance badge text (HYPOTHETICAL, SIMULATION, ...). Always rendered as text. -->
+            <Style x:Key="X17ProvenanceTextStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="CharacterSpacing" Value="40" />
+            </Style>
+
+            <Style x:Key="X17BulletTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+
+            <!--
+                Badges (provenance and evaluation status). Styles reference ThemeResource brushes so that
+                badges created from code follow the theme requested by the user.
+            -->
+            <Style x:Key="X17BadgeBorderStyle" TargetType="Border">
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="4" />
+                <Setter Property="Padding" Value="6,1,6,2" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="BorderBrush" Value="{ThemeResource X17NeutralBrush}" />
+            </Style>
+            <Style x:Key="X17NeutralBadgeBorderStyle" TargetType="Border" BasedOn="{StaticResource X17BadgeBorderStyle}" />
+            <Style x:Key="X17HypothesisBadgeBorderStyle" TargetType="Border" BasedOn="{StaticResource X17BadgeBorderStyle}">
+                <Setter Property="BorderBrush" Value="{ThemeResource X17HypothesisBrush}" />
+            </Style>
+            <Style x:Key="X17DataBadgeBorderStyle" TargetType="Border" BasedOn="{StaticResource X17BadgeBorderStyle}">
+                <Setter Property="BorderBrush" Value="{ThemeResource X17DataBrush}" />
+            </Style>
+            <Style x:Key="X17SimulationBadgeBorderStyle" TargetType="Border" BasedOn="{StaticResource X17BadgeBorderStyle}">
+                <Setter Property="BorderBrush" Value="{ThemeResource X17StandardModelBrush}" />
+            </Style>
+            <Style x:Key="X17CompatibleBadgeBorderStyle" TargetType="Border" BasedOn="{StaticResource X17BadgeBorderStyle}">
+                <Setter Property="BorderBrush" Value="{ThemeResource X17CompatibleBrush}" />
+            </Style>
+            <Style x:Key="X17UncertaintyBadgeBorderStyle" TargetType="Border" BasedOn="{StaticResource X17BadgeBorderStyle}">
+                <Setter Property="BorderBrush" Value="{ThemeResource X17UncertaintyBrush}" />
+            </Style>
+            <Style x:Key="X17ExclusionBadgeBorderStyle" TargetType="Border" BasedOn="{StaticResource X17BadgeBorderStyle}">
+                <Setter Property="BorderBrush" Value="{ThemeResource X17ExclusionBrush}" />
+            </Style>
+
+            <Style x:Key="X17NeutralBadgeTextStyle" TargetType="TextBlock" BasedOn="{StaticResource X17ProvenanceTextStyle}">
+                <Setter Property="Foreground" Value="{ThemeResource X17NeutralBrush}" />
+            </Style>
+            <Style x:Key="X17HypothesisBadgeTextStyle" TargetType="TextBlock" BasedOn="{StaticResource X17ProvenanceTextStyle}">
+                <Setter Property="Foreground" Value="{ThemeResource X17HypothesisBrush}" />
+            </Style>
+            <Style x:Key="X17DataBadgeTextStyle" TargetType="TextBlock" BasedOn="{StaticResource X17ProvenanceTextStyle}">
+                <Setter Property="Foreground" Value="{ThemeResource X17DataBrush}" />
+            </Style>
+            <Style x:Key="X17SimulationBadgeTextStyle" TargetType="TextBlock" BasedOn="{StaticResource X17ProvenanceTextStyle}">
+                <Setter Property="Foreground" Value="{ThemeResource X17StandardModelBrush}" />
+            </Style>
+            <Style x:Key="X17CompatibleBadgeTextStyle" TargetType="TextBlock" BasedOn="{StaticResource X17ProvenanceTextStyle}">
+                <Setter Property="Foreground" Value="{ThemeResource X17CompatibleBrush}" />
+            </Style>
+            <Style x:Key="X17UncertaintyBadgeTextStyle" TargetType="TextBlock" BasedOn="{StaticResource X17ProvenanceTextStyle}">
+                <Setter Property="Foreground" Value="{ThemeResource X17UncertaintyBrush}" />
+            </Style>
+            <Style x:Key="X17ExclusionBadgeTextStyle" TargetType="TextBlock" BasedOn="{StaticResource X17ProvenanceTextStyle}">
+                <Setter Property="Foreground" Value="{ThemeResource X17ExclusionBrush}" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

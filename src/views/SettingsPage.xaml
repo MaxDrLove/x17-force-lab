@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="X17ForceLab.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <StackPanel Style="{StaticResource X17PageRootPanelStyle}">
+            <TextBlock x:Name="PageTitle" Style="{StaticResource X17PageTitleStyle}" />
+            <TextBlock x:Name="PageSubtitle" Style="{StaticResource X17PageSubtitleStyle}" />
+            <InfoBar x:Name="ThemePersistenceInfoBar" IsOpen="False" IsClosable="False"
+                     Severity="Error" AutomationProperties.Name="Settings persistence status" />
+
+            <TextBlock Text="Appearance" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <StackPanel Spacing="8">
+                    <RadioButtons
+                        x:Name="ThemeSelector"
+                        Header="Theme"
+                        AutomationProperties.Name="Application theme"
+                        ToolTipService.ToolTip="Choose the application theme"
+                        SelectionChanged="ThemeSelector_SelectionChanged">
+                        <x:String>Use system setting</x:String>
+                        <x:String>Light</x:String>
+                        <x:String>Dark</x:String>
+                    </RadioButtons>
+                    <TextBlock
+                        Style="{StaticResource X17MetricNoteStyle}"
+                        Text="The theme preference is saved locally between sessions." />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Units" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Compute resources" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock x:Name="ComputeInfoText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                    <Button Content="Refresh resource usage" AutomationProperties.Name="Refresh compute resources" Click="RefreshComputeButton_Click" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource X17CardStyle}">
+                <StackPanel Spacing="6">
+                    <TextBlock Style="{StaticResource X17BulletTextStyle}" Text="Energies, momenta and masses: MeV, MeV/c and MeV/c&#xB2;." />
+                    <TextBlock Style="{StaticResource X17BulletTextStyle}" Text="Lengths: femtometres (fm). Conversion uses &#x127;c = 197.326 980 4&#x2026; MeV&#xB7;fm (exact in the 2019 SI, CODATA 2022)." />
+                    <TextBlock Style="{StaticResource X17BulletTextStyle}" Text="Couplings are dimensionless; the four-vector metric is (+, &#x2212;, &#x2212;, &#x2212;)." />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Scientific validation" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <StackPanel Spacing="8">
+                    <TextBlock
+                        Style="{StaticResource X17MetricNoteStyle}"
+                        TextWrapping="Wrap"
+                        Text="Runs five reproducible checks of the engine (fixed seed 17) at the applied hypothesis mass and J^P: energy-momentum conservation, invariant-mass recovery, Lorentz invariance, Monte Carlo convergence and known analytic limits. Each result shows the measured figure of merit with its PASS and FAIL tolerances; it validates the code, not the existence of X17." />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button
+                            x:Name="RunValidationButton"
+                            Style="{StaticResource AccentButtonStyle}"
+                            Content="Run validation suite"
+                            AutomationProperties.Name="Run validation suite"
+                            ToolTipService.ToolTip="Run the five validations on a background worker"
+                            Click="RunValidationButton_Click" />
+                        <Button
+                            x:Name="CancelValidationButton"
+                            Content="Cancel"
+                            IsEnabled="False"
+                            AutomationProperties.Name="Cancel validation suite"
+                            Click="CancelValidationButton_Click" />
+                    </StackPanel>
+                    <ProgressBar x:Name="ValidationProgress" Minimum="0" Maximum="100"
+                                 AutomationProperties.Name="Validation suite progress" />
+                    <InfoBar
+                        x:Name="ValidationErrorInfoBar"
+                        IsOpen="False"
+                        IsClosable="False"
+                        Severity="Error"
+                        Title="Validation suite did not complete"
+                        AutomationProperties.Name="Validation suite error" />
+                    <TextBlock
+                        x:Name="ValidationSummaryText"
+                        Style="{StaticResource SubtitleTextBlockStyle}"
+                        TextWrapping="Wrap"
+                        Text="The validation suite has not been run in this session." />
+                    <StackPanel x:Name="ValidationResultsList" Spacing="10" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Diagnostic console" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <StackPanel Spacing="8">
+                    <TextBlock
+                        Style="{StaticResource X17MetricNoteStyle}"
+                        TextWrapping="Wrap"
+                        Text="Technical messages recorded during this session: simulation and validation runs, applied or rejected parameters, project and export operations, navigation and errors. Intended for troubleshooting; the log is kept in memory only (most recent 2000 entries) and is never saved automatically." />
+                    <ToggleSwitch
+                        x:Name="ShowConsoleToggle"
+                        Header="Show diagnostic console"
+                        OffContent="Hidden"
+                        OnContent="Shown"
+                        AutomationProperties.Name="Show diagnostic console"
+                        Toggled="ShowConsoleToggle_Toggled" />
+                    <StackPanel x:Name="ConsolePanel" Spacing="8" Visibility="Collapsed">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <ComboBox
+                                x:Name="LogLevelFilter"
+                                Header="Minimum level"
+                                MinWidth="160"
+                                SelectedIndex="2"
+                                AutomationProperties.Name="Minimum log level"
+                                ToolTipService.ToolTip="Show entries at this level and above"
+                                SelectionChanged="LogLevelFilter_SelectionChanged">
+                                <x:String>Trace</x:String>
+                                <x:String>Debug</x:String>
+                                <x:String>Info</x:String>
+                                <x:String>Warning</x:String>
+                                <x:String>Error</x:String>
+                                <x:String>Critical</x:String>
+                            </ComboBox>
+                            <Button
+                                x:Name="CopyLogButton"
+                                Content="Copy"
+                                VerticalAlignment="Bottom"
+                                AutomationProperties.Name="Copy diagnostic log"
+                                ToolTipService.ToolTip="Copy the displayed entries (oldest first) to the clipboard"
+                                Click="CopyLogButton_Click" />
+                            <Button
+                                x:Name="ClearLogButton"
+                                Content="Clear"
+                                VerticalAlignment="Bottom"
+                                AutomationProperties.Name="Clear diagnostic log"
+                                ToolTipService.ToolTip="Remove every retained entry"
+                                Click="ClearLogButton_Click" />
+                        </StackPanel>
+                        <TextBlock x:Name="LogCountText" Style="{StaticResource X17MetricNoteStyle}" TextWrapping="Wrap" />
+                        <TextBlock x:Name="LogCopyStatusText" Style="{StaticResource X17MetricNoteStyle}" TextWrapping="Wrap" />
+                        <ScrollViewer MaxHeight="360" HorizontalScrollMode="Disabled" VerticalScrollBarVisibility="Auto">
+                            <StackPanel x:Name="LogEntriesList" Spacing="4" />
+                        </ScrollViewer>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

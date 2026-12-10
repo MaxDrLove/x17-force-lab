@@ -1,0 +1,20 @@
+<Project>
+  <!--
+    Repository-wide MSBuild settings, imported automatically by every project.
+    Language/warning settings live in msbuild\X17.Cpp.props (imported after Microsoft.Cpp.props).
+  -->
+  <PropertyGroup>
+    <X17RepoRoot>$([MSBuild]::EnsureTrailingSlash('$(MSBuildThisFileDirectory)'))</X17RepoRoot>
+    <X17SourceRoot>$(X17RepoRoot)src\</X17SourceRoot>
+    <X17VersionMajor>0</X17VersionMajor>
+    <X17VersionMinor>1</X17VersionMinor>
+    <X17VersionPatch>0</X17VersionPatch>
+    <X17Version>$(X17VersionMajor).$(X17VersionMinor).$(X17VersionPatch)</X17Version>
+
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <Platform Condition="'$(Platform)' == ''">x64</Platform>
+
+    <IntDir>$(X17RepoRoot)build\obj\$(MSBuildProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <OutDir>$(X17RepoRoot)build\bin\$(Platform)\$(Configuration)\$(MSBuildProjectName)\</OutDir>
+  </PropertyGroup>
+</Project>

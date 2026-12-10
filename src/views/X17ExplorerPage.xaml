@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="X17ForceLab.X17ExplorerPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Page.Resources>
+        <Style x:Key="ParameterBoxStyle" TargetType="NumberBox">
+            <Setter Property="SpinButtonPlacementMode" Value="Hidden" />
+            <Setter Property="AcceptsExpression" Value="False" />
+            <Setter Property="ValidationMode" Value="InvalidInputOverwritten" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer>
+        <StackPanel Style="{StaticResource X17PageRootPanelStyle}">
+            <TextBlock x:Name="PageTitle" Style="{StaticResource X17PageTitleStyle}" />
+            <TextBlock x:Name="PageSubtitle" Style="{StaticResource X17PageSubtitleStyle}" />
+
+            <InfoBar
+                IsOpen="True"
+                IsClosable="False"
+                Severity="Informational"
+                Title="All values on this page are HYPOTHETICAL"
+                Message="X17 is not an established particle. These parameters are modelling assumptions; leave a field empty when it is not configured."
+                AutomationProperties.Name="Hypothetical parameters notice" />
+
+            <TextBlock Text="Mediator" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <Grid ColumnSpacing="16" RowSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <ComboBox
+                        x:Name="SpinParityBox"
+                        Header="Spin-parity (J^P)"
+                        HorizontalAlignment="Stretch"
+                        AutomationProperties.Name="Spin-parity hypothesis"
+                        ToolTipService.ToolTip="Spin-parity hypothesis of the X17 mediator"
+                        SelectionChanged="SpinParityBox_SelectionChanged" />
+                    <NumberBox
+                        x:Name="MassBox"
+                        Grid.Column="1"
+                        Style="{StaticResource ParameterBoxStyle}"
+                        Header="Mass (MeV/c&#xB2;)"
+                        AutomationProperties.Name="X17 mass in MeV per c squared"
+                        ToolTipService.ToolTip="Hypothetical mass; the specification default is 16.9 MeV/c&#xB2;"
+                        ValueChanged="ParameterBox_ValueChanged" />
+                    <NumberBox
+                        x:Name="WidthBox"
+                        Grid.Row="1"
+                        Style="{StaticResource ParameterBoxStyle}"
+                        Header="Total width &#x393; (MeV)"
+                        PlaceholderText="Not configured"
+                        AutomationProperties.Name="Total width in MeV"
+                        ToolTipService.ToolTip="Total decay width; leave empty if not configured"
+                        ValueChanged="ParameterBox_ValueChanged" />
+                    <NumberBox
+                        x:Name="BranchingBox"
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Style="{StaticResource ParameterBoxStyle}"
+                        Header="Branching ratio BR(X17 &#x2192; e&#x207A;e&#x207B;)"
+                        PlaceholderText="Not configured"
+                        AutomationProperties.Name="Branching ratio to electron positron pairs"
+                        ToolTipService.ToolTip="Value between 0 and 1; leave empty if not configured"
+                        ValueChanged="ParameterBox_ValueChanged" />
+                </Grid>
+            </Border>
+
+            <TextBlock Text="Couplings (dimensionless)" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <NumberBox
+                        x:Name="ElectronBox"
+                        Style="{StaticResource ParameterBoxStyle}"
+                        Header="Electron coupling g&#x2091;"
+                        PlaceholderText="Not configured"
+                        AutomationProperties.Name="Electron coupling"
+                        ToolTipService.ToolTip="Dimensionless coupling to electrons"
+                        ValueChanged="ParameterBox_ValueChanged" />
+                    <NumberBox
+                        x:Name="ProtonBox"
+                        Grid.Column="1"
+                        Style="{StaticResource ParameterBoxStyle}"
+                        Header="Proton coupling g&#x209A;"
+                        PlaceholderText="Not configured"
+                        AutomationProperties.Name="Proton coupling"
+                        ToolTipService.ToolTip="Dimensionless coupling to protons"
+                        ValueChanged="ParameterBox_ValueChanged" />
+                    <NumberBox
+                        x:Name="NeutronBox"
+                        Grid.Column="2"
+                        Style="{StaticResource ParameterBoxStyle}"
+                        Header="Neutron coupling g&#x2099;"
+                        PlaceholderText="Not configured"
+                        AutomationProperties.Name="Neutron coupling"
+                        ToolTipService.ToolTip="Dimensionless coupling to neutrons"
+                        ValueChanged="ParameterBox_ValueChanged" />
+                </Grid>
+            </Border>
+
+            <TextBlock Text="Derived quantity" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Interaction range &#x3BB; = &#x127;c / (m c&#xB2;)" Style="{StaticResource X17MetricLabelStyle}" />
+                    <TextBlock x:Name="RangeText" Style="{StaticResource X17MetricValueStyle}" />
+                    <ContentControl x:Name="RangeBadgeHost" IsTabStop="False" />
+                    <TextBlock
+                        Style="{StaticResource X17MetricNoteStyle}"
+                        Text="Live preview computed from the mass field; it inherits the HYPOTHETICAL status of the mass." />
+                </StackPanel>
+            </Border>
+
+            <InfoBar x:Name="ValidationInfoBar" IsClosable="False" AutomationProperties.Name="Validation messages" />
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button
+                    x:Name="ApplyButton"
+                    Style="{StaticResource AccentButtonStyle}"
+                    Content="Apply"
+                    AutomationProperties.Name="Apply parameters"
+                    ToolTipService.ToolTip="Store these hypothetical parameters in the workspace"
+                    Click="ApplyButton_Click" />
+                <Button
+                    x:Name="ResetButton"
+                    Content="Reset to defaults"
+                    AutomationProperties.Name="Reset parameters to defaults"
+                    ToolTipService.ToolTip="Vector hypothesis, 16.9 MeV/c&#xB2;, nothing else configured"
+                    Click="ResetButton_Click" />
+            </StackPanel>
+            <InfoBar x:Name="ApplyInfoBar" AutomationProperties.Name="Apply result" />
+
+            <TextBlock Text="Physics consistency" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <StackPanel Spacing="8">
+                    <TextBlock
+                        Style="{StaticResource X17MetricNoteStyle}"
+                        TextWrapping="Wrap"
+                        Text="Checks the APPLIED hypothesis and, when a simulation has run, its truth-level events. &#x201C;Not evaluated&#x201D; means the required input is not configured; no value is assumed in its place." />
+                    <TextBlock x:Name="ConsistencySummaryText" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
+                    <StackPanel x:Name="ConsistencyList" Spacing="8" />
+                    <Button
+                        x:Name="RecheckButton"
+                        Content="Re-check"
+                        AutomationProperties.Name="Re-check physics consistency"
+                        ToolTipService.ToolTip="Re-evaluate the applied hypothesis and the last simulation"
+                        Click="RecheckButton_Click" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

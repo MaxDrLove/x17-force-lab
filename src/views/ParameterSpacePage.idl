@@ -1,0 +1,8 @@
+namespace X17ForceLab
+{
+    [default_interface]
+    runtimeclass ParameterSpacePage : Microsoft.UI.Xaml.Controls.Page
+    {
+        ParameterSpacePage();
+    }
+}

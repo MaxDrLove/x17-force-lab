@@ -1,0 +1,61 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.0.11205.157
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "X17ForceLab", "src\X17ForceLab.vcxproj", "{1A58C6F5-653C-41DB-B230-0EB1D36DAC40}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "x17physics", "src\x17physics.vcxproj", "{0E151950-2744-48CD-A5CA-0F2863F0BE04}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "x17app", "src\x17app.vcxproj", "{AA8B0508-28C2-4D56-9415-10E3D64D93AD}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "x17tests", "tests\x17tests.vcxproj", "{555EDB2F-8315-49F9-A13C-8C09437D000E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|ARM64 = Debug|ARM64
+		Debug|x64 = Debug|x64
+		Release|ARM64 = Release|ARM64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1A58C6F5-653C-41DB-B230-0EB1D36DAC40}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{1A58C6F5-653C-41DB-B230-0EB1D36DAC40}.Debug|ARM64.Build.0 = Debug|ARM64
+		{1A58C6F5-653C-41DB-B230-0EB1D36DAC40}.Debug|x64.ActiveCfg = Debug|x64
+		{1A58C6F5-653C-41DB-B230-0EB1D36DAC40}.Debug|x64.Build.0 = Debug|x64
+		{1A58C6F5-653C-41DB-B230-0EB1D36DAC40}.Release|ARM64.ActiveCfg = Release|ARM64
+		{1A58C6F5-653C-41DB-B230-0EB1D36DAC40}.Release|ARM64.Build.0 = Release|ARM64
+		{1A58C6F5-653C-41DB-B230-0EB1D36DAC40}.Release|x64.ActiveCfg = Release|x64
+		{1A58C6F5-653C-41DB-B230-0EB1D36DAC40}.Release|x64.Build.0 = Release|x64
+		{0E151950-2744-48CD-A5CA-0F2863F0BE04}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{0E151950-2744-48CD-A5CA-0F2863F0BE04}.Debug|ARM64.Build.0 = Debug|ARM64
+		{0E151950-2744-48CD-A5CA-0F2863F0BE04}.Debug|x64.ActiveCfg = Debug|x64
+		{0E151950-2744-48CD-A5CA-0F2863F0BE04}.Debug|x64.Build.0 = Debug|x64
+		{0E151950-2744-48CD-A5CA-0F2863F0BE04}.Release|ARM64.ActiveCfg = Release|ARM64
+		{0E151950-2744-48CD-A5CA-0F2863F0BE04}.Release|ARM64.Build.0 = Release|ARM64
+		{0E151950-2744-48CD-A5CA-0F2863F0BE04}.Release|x64.ActiveCfg = Release|x64
+		{0E151950-2744-48CD-A5CA-0F2863F0BE04}.Release|x64.Build.0 = Release|x64
+		{AA8B0508-28C2-4D56-9415-10E3D64D93AD}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{AA8B0508-28C2-4D56-9415-10E3D64D93AD}.Debug|ARM64.Build.0 = Debug|ARM64
+		{AA8B0508-28C2-4D56-9415-10E3D64D93AD}.Debug|x64.ActiveCfg = Debug|x64
+		{AA8B0508-28C2-4D56-9415-10E3D64D93AD}.Debug|x64.Build.0 = Debug|x64
+		{AA8B0508-28C2-4D56-9415-10E3D64D93AD}.Release|ARM64.ActiveCfg = Release|ARM64
+		{AA8B0508-28C2-4D56-9415-10E3D64D93AD}.Release|ARM64.Build.0 = Release|ARM64
+		{AA8B0508-28C2-4D56-9415-10E3D64D93AD}.Release|x64.ActiveCfg = Release|x64
+		{AA8B0508-28C2-4D56-9415-10E3D64D93AD}.Release|x64.Build.0 = Release|x64
+		{555EDB2F-8315-49F9-A13C-8C09437D000E}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{555EDB2F-8315-49F9-A13C-8C09437D000E}.Debug|ARM64.Build.0 = Debug|ARM64
+		{555EDB2F-8315-49F9-A13C-8C09437D000E}.Debug|x64.ActiveCfg = Debug|x64
+		{555EDB2F-8315-49F9-A13C-8C09437D000E}.Debug|x64.Build.0 = Debug|x64
+		{555EDB2F-8315-49F9-A13C-8C09437D000E}.Release|ARM64.ActiveCfg = Release|ARM64
+		{555EDB2F-8315-49F9-A13C-8C09437D000E}.Release|ARM64.Build.0 = Release|ARM64
+		{555EDB2F-8315-49F9-A13C-8C09437D000E}.Release|x64.ActiveCfg = Release|x64
+		{555EDB2F-8315-49F9-A13C-8C09437D000E}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6F0C2E1B-9B57-4D2C-8E0A-3E1A9C1D7F42}
+	EndGlobalSection
+EndGlobal

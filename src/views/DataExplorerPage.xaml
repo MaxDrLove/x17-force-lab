@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="X17ForceLab.DataExplorerPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <StackPanel Style="{StaticResource X17PageRootPanelStyle}">
+            <TextBlock x:Name="PageTitle" Style="{StaticResource X17PageTitleStyle}" />
+            <TextBlock x:Name="PageSubtitle" Style="{StaticResource X17PageSubtitleStyle}" />
+            <InfoBar IsOpen="True" IsClosable="False" Title="Inspect sources without mixing provenance"
+                     Message="The bundled evidence catalogue includes numerical summaries, null results and theoretical alternatives, available offline; it is not exhaustive and contains no raw detector events. Sources remain separate. Page export saves up to 100 records; full catalogue export saves all bundled evidence with numerical values and nullable uncertainties." />
+            <Border Style="{StaticResource X17CardStyle}">
+                <StackPanel Spacing="8">
+                    <ComboBox x:Name="DataViewBox" Header="Dataset" SelectedIndex="0"
+                              AutomationProperties.Name="Data Explorer dataset" SelectionChanged="DataViewBox_SelectionChanged">
+                        <ComboBoxItem Content="Published masses" />
+                        <ComboBoxItem Content="Imported nuclear transitions" />
+                        <ComboBoxItem Content="Simulated events" />
+                        <ComboBoxItem Content="Bundled evidence catalogue" />
+                    </ComboBox>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="Refresh" AutomationProperties.Name="Refresh data explorer" Click="RefreshButton_Click" />
+                        <Button x:Name="PreviousPageButton" Content="Previous 100" AutomationProperties.Name="Previous data page" Click="PreviousPageButton_Click" />
+                        <Button x:Name="NextPageButton" Content="Next 100" AutomationProperties.Name="Next data page" Click="NextPageButton_Click" />
+                        <Button x:Name="ExportDataButton" Content="Export displayed page (JSON)" AutomationProperties.Name="Export displayed dataset" Click="ExportDataButton_Click" />
+                    </StackPanel>
+                    <Button Content="Export full bundled evidence (JSON)" AutomationProperties.Name="Export bundled evidence"
+                            Click="ExportCatalogueButton_Click" />
+                    <TextBlock x:Name="DataSummaryText" TextWrapping="Wrap" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock x:Name="DataSourceText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                    <TextBox x:Name="DataRowsBox" IsReadOnly="True" AcceptsReturn="True" MaxHeight="450"
+                             FontFamily="Consolas" TextWrapping="NoWrap" AutomationProperties.Name="Data Explorer records"
+                             ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+                    <InfoBar x:Name="DataErrorInfoBar" IsOpen="False" IsClosable="False" Severity="Error"
+                             Title="Data Explorer error" AutomationProperties.Name="Data Explorer error" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="Import nuclear dataset" AutomationProperties.Name="Open nuclear data import" Click="ImportButton_Click" />
+                        <Button Content="Open statistical research" AutomationProperties.Name="Open data research" Click="ResearchButton_Click" />
+                        <Button Content="Run event simulation" AutomationProperties.Name="Open data simulation" Click="SimulationButton_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

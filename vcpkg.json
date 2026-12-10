@@ -1,0 +1,10 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "x17-force-lab",
+  "version-semver": "0.1.0",
+  "description": "X17 Force Lab - computational laboratory for X17 and fifth-force physics",
+  "dependencies": [
+    "catch2",
+    "nlohmann-json"
+  ]
+}

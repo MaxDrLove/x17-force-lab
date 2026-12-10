@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="X17ForceLab.IpcStandardModelPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <StackPanel Style="{StaticResource X17PageRootPanelStyle}">
+            <TextBlock x:Name="PageTitle" Style="{StaticResource X17PageTitleStyle}" />
+            <TextBlock x:Name="PageSubtitle" Style="{StaticResource X17PageSubtitleStyle}" />
+            <InfoBar
+                x:Name="ApproximationInfoBar"
+                IsOpen="True"
+                IsClosable="False"
+                Title="Approximate model"
+                Message="Parametric prototype only; not a validated Standard Model calculation or absolute coefficient. Inputs are illustrative; E1 and M1 share a shape."
+                AutomationProperties.Name="Approximate model notice" />
+            <TextBlock Text="Transition inputs" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <Grid ColumnSpacing="16" RowSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <ComboBox
+                        x:Name="MultipolaritySelector"
+                        Header="Multipolarity"
+                        SelectedIndex="0"
+                        AutomationProperties.Name="Transition multipolarity">
+                        <ComboBoxItem Content="E0" />
+                        <ComboBoxItem Content="E1" />
+                        <ComboBoxItem Content="M1" />
+                    </ComboBox>
+                    <NumberBox
+                        x:Name="TransitionEnergyBox"
+                        Grid.Column="1"
+                        Header="Transition energy (MeV)"
+                        Value="17"
+                        Minimum="0.1"
+                        Maximum="100"
+                        SmallChange="0.1"
+                        AutomationProperties.Name="Transition energy" />
+                    <NumberBox
+                        x:Name="FinalNucleusMassBox"
+                        Grid.Row="1"
+                        Header="Final-state nuclear mass (MeV/c²)"
+                        Value="12000"
+                        Minimum="1"
+                        Maximum="1000000"
+                        SmallChange="1"
+                        AutomationProperties.Name="Final-state nuclear mass" />
+                    <NumberBox
+                        x:Name="ChargeRadiusBox"
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Header="Charge radius (fm)"
+                        Value="3"
+                        Minimum="0.01"
+                        Maximum="20"
+                        SmallChange="0.1"
+                        AutomationProperties.Name="Charge radius" />
+                    <NumberBox
+                        x:Name="TransitionAmplitudeBox"
+                        Grid.Row="2"
+                        Header="Reduced amplitude (dimensionless)"
+                        Value="1"
+                        Minimum="0"
+                        Maximum="1000"
+                        SmallChange="0.1"
+                        AutomationProperties.Name="Reduced transition amplitude" />
+                    <NumberBox
+                        x:Name="DetectorAcceptanceBox"
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        Header="Constant detector acceptance"
+                        Value="1"
+                        Minimum="0"
+                        Maximum="1"
+                        SmallChange="0.05"
+                        AutomationProperties.Name="Detector acceptance" />
+                </Grid>
+            </Border>
+            <Button
+                x:Name="CalculateButton"
+                Content="Calculate approximate spectrum"
+                Style="{StaticResource AccentButtonStyle}"
+                AutomationProperties.Name="Calculate approximate IPC spectrum"
+                Click="CalculateButton_Click" />
+            <InfoBar
+                x:Name="CalculationErrorInfoBar"
+                IsOpen="False"
+                IsClosable="False"
+                Severity="Error"
+                Title="IPC calculation unavailable"
+                AutomationProperties.Name="IPC calculation error" />
+            <TextBlock
+                x:Name="ResultSummaryText"
+                Style="{StaticResource X17MetricNoteStyle}" />
+            <TextBlock
+                x:Name="SpectrumTitleText"
+                Style="{StaticResource SubtitleTextBlockStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <Canvas
+                    x:Name="SpectrumCanvas"
+                    Height="340"
+                    SizeChanged="SpectrumCanvas_SizeChanged"
+                    AutomationProperties.Name="Approximate IPC pair-mass spectrum" />
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

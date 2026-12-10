@@ -1,0 +1,1291 @@
+You are the lead software architect and senior developer of scientific Windows software named:
+
+X17 FORCE LAB
+Computational Laboratory for X17 and Fifth-Force Physics
+
+GENERAL OBJECTIVE
+=================
+
+Build a modern, professional, extensible native Windows 11 scientific application that can:
+
+1. simulate the hypothetical X17 boson;
+2. compare the Standard Model / Internal Pair Creation (IPC) with several X17 hypotheses;
+3. simulate X17 -> e+ e- decays;
+4. study kinematic distributions;
+5. reconstruct the e+e- invariant mass;
+6. study angular correlations;
+7. explore X17 physical parameters;
+8. study possible couplings to electrons, protons, and neutrons;
+9. calculate the associated Yukawa potential;
+10. compare different spin/parity hypotheses;
+11. perform Monte Carlo simulations;
+12. perform frequentist and Bayesian analyses;
+13. compare several nuclear reactions;
+14. build a future general fifth-force search engine;
+15. determine which virtual experiments would best discriminate between the Standard Model and new interactions.
+
+IMPORTANT:
+X17 is an unconfirmed experimental hypothesis.
+
+The software must never present X17 as a discovered particle.
+
+The software must always clearly distinguish:
+- experimental data;
+- published parameters;
+- hypothetical parameters;
+- simulated data;
+- statistical results;
+- theoretical interpretations.
+
+==================================================
+PLATFORM AND TECHNOLOGIES
+==================================================
+
+Primary language:
+C++23
+
+Platform:
+Windows 11 x64 and ARM64 where possible.
+
+Interface:
+WinUI 3
+C++/WinRT
+XAML
+
+SDK:
+Use the installed STABLE version of the Windows App SDK.
+Prefer stable Windows App SDK 2.7 if available.
+Do not depend on experimental APIs for essential features.
+
+Windows SDK:
+Use the latest installed Windows SDK compatible with the project.
+
+Compilation:
+Recent MSVC with /std:c++latest or /std:c++23, depending on the features actually supported.
+
+Build system:
+Use modern CMake if technically compatible with the chosen WinUI/C++ stack.
+Otherwise use the .vcxproj/MSBuild structure recommended by Microsoft for C++/WinRT and WinUI 3.
+
+Do not force CMake if it unnecessarily complicates WinUI 3.
+
+Dependency management:
+Use vcpkg where appropriate.
+
+Target IDE:
+Visual Studio Code + GitHub Copilot.
+
+The project must also be openable/buildable with the required MSVC/Visual Studio Build Tools.
+
+==================================================
+ARCHITECTURE
+==================================================
+
+Use strict MVC with strong separation between:
+
+MODEL
+- no WinUI dependency;
+- physics;
+- mathematics;
+- simulation;
+- statistics;
+- data storage;
+- scientific configuration.
+
+VIEW
+- XAML;
+- WinUI 3;
+- charts;
+- visualizations;
+- user interactions.
+
+CONTROLLER
+- commands;
+- orchestration;
+- validation;
+- conversion between models and views;
+- asynchronous simulation management.
+
+Avoid scientific logic in code-behind.
+
+Main architecture:
+
+src/
+  app/
+  core/
+  models/
+  controllers/
+  views/
+  physics/
+  simulation/
+  statistics/
+  optimization/
+  visualization/
+  data/
+  services/
+  persistence/
+  diagnostics/
+  utils/
+
+tests/
+  unit/
+  physics/
+  statistics/
+  regression/
+  integration/
+
+docs/
+assets/
+config/
+
+Create the corresponding namespaces.
+
+==================================================
+C++23
+==================================================
+
+Use modern features that are available and properly supported:
+
+- std::expected
+- std::optional
+- std::variant
+- std::span
+- std::ranges
+- std::views
+- concepts
+- constexpr
+- consteval where justified
+- std::filesystem
+- std::chrono
+- std::format
+- std::jthread
+- std::stop_token
+- RAII
+- smart pointers
+- strong types
+- enum class
+
+Use std::mdspan when support in the installed MSVC is appropriate and stable for the project.
+
+Avoid:
+- manual new/delete;
+- owning raw pointers;
+- mutable globals;
+- unnecessary macros;
+- pervasive singletons;
+- exceptions for normal flow control.
+
+Create sufficiently robust dimensional types or wrappers to prevent confusion between:
+
+MeV
+MeV/c
+MeV/c²
+fm
+radians
+degrees
+dimensionless couplings.
+
+==================================================
+WINDOWS 11 INTERFACE
+==================================================
+
+Create a native Windows 11 interface using Fluent Design.
+
+Use:
+
+- MicaBackdrop;
+- a custom TitleBar;
+- NavigationView;
+- InfoBar;
+- CommandBar;
+- TeachingTip where appropriate;
+- ContentDialog;
+- ProgressRing;
+- NumberBox;
+- ToggleSwitch;
+- Slider;
+- AutoSuggestBox;
+- TreeView;
+- TabView;
+- SplitView or resizable panels where appropriate.
+
+Required support:
+
+- light mode;
+- dark mode;
+- system theme;
+- DPI scaling;
+- dynamic resizing;
+- Snap Layouts where naturally provided by Windows;
+- keyboard;
+- accessible navigation;
+- screen readers;
+- high contrast;
+- future localization;
+- restrained animations;
+- reduced animations according to accessibility preferences.
+
+Do not create a fanciful futuristic interface.
+The software should look like a real Windows 11 scientific instrument.
+
+VISUAL STYLE
+============
+
+Concept:
+"scientific workstation + Windows 11 Fluent"
+
+Scientific palette:
+blue = Standard Model / IPC
+cyan = data
+violet = X17
+orange = uncertainty
+red = exclusion or error
+green = compatible region
+
+Never use color alone to convey important information.
+
+Use:
+- semi-transparent cards;
+- subtle borders;
+- consistent rounded corners;
+- generous spacing;
+- native Windows typography;
+- clear visual hierarchy.
+
+==================================================
+MAIN NAVIGATION
+==================================================
+
+NavigationView:
+
+1. Dashboard
+2. Event Simulator
+3. X17 Explorer
+4. IPC / Standard Model
+5. Nuclear Atlas
+6. Fifth Force
+7. Parameter Space
+8. Statistical Analysis
+9. Experiment Designer
+10. Data Explorer
+11. Results
+12. Settings
+13. About
+
+==================================================
+DASHBOARD
+==================================================
+
+Create a scientific dashboard.
+
+Display, among other items:
+
+X17 Mass
+16.9 MeV/c² by default, clearly identified as a hypothetical value
+
+Interaction Range
+calculated automatically
+
+Electron Coupling
+value configured by the user
+
+Neutron Coupling
+value configured by the user
+
+Proton Coupling
+value configured by the user
+
+Monte Carlo Events
+current number of simulations
+
+Fit Status
+Not Run / Running / Compatible / Disfavored / Excluded, according to the calculations
+
+Do not generate fake results.
+
+Add a section:
+
+Hypothesis Status
+
+with:
+STANDARD MODEL
+X17 VECTOR
+X17 AXIAL
+SCALAR
+PSEUDOSCALAR
+
+and their results only when the corresponding calculation has actually been run.
+
+==================================================
+PHYSICS ENGINE
+==================================================
+
+Create a library:
+
+x17physics
+
+independent of WinUI.
+
+Main classes:
+
+Particle
+FourVector
+LorentzTransform
+Electron
+Positron
+Nucleus
+NuclearTransition
+BosonModel
+X17Model
+IPCModel
+DecayModel
+DetectorModel
+Experiment
+Event
+
+Create unit tests for conservation laws.
+
+==================================================
+FOUR-VECTORS
+==================================================
+
+FourVector must implement:
+
+E
+px
+py
+pz
+
+Calculations:
+
+p²
+invariant mass
+beta
+gamma
+Lorentz boost
+addition
+subtraction
+
+Numerically verify:
+
+E² - |p|² c² = m² c⁴
+
+using a documented unit convention.
+
+==================================================
+X17
+==================================================
+
+Create several replaceable models:
+
+VectorX17
+AxialVectorX17
+ScalarX17
+PseudoScalarX17
+
+Parameters:
+
+mass
+width
+electronCoupling
+protonCoupling
+neutronCoupling
+branchingRatio
+
+Do not present any given value as established if it is hypothetical.
+
+==================================================
+DECAY
+==================================================
+
+Implement:
+
+X -> e+ e-
+
+In the center-of-mass frame:
+
+Ee = mX / 2
+
+and
+
+pe = sqrt(Ee² - me²)
+
+in the natural units c = 1 used by the engine.
+
+Generate directions according to the angular distribution defined by the selected spin model.
+
+Then apply a Lorentz boost to the laboratory frame.
+
+Validate:
+
+energy conservation;
+momentum conservation;
+invariant mass.
+
+==================================================
+INVARIANT MASS
+==================================================
+
+Calculate:
+
+m_ee² =
+2 me² +
+2(E+E- - p+ dot p-)
+
+in the engine's natural units.
+
+Display:
+
+m_ee
+opening angle
+electron energy
+positron energy
+energy sum
+momentum imbalance
+
+==================================================
+YUKAWA POTENTIAL
+==================================================
+
+Create:
+
+YukawaPotential
+
+Calculation:
+
+Vij(r) =
+sign * gi*gj/(4*pi)
+* exp(-mX*r)
+* hbar*c/r
+
+using an explicitly documented and tested unit convention.
+
+Calculate:
+
+lambdaX = hbar*c/mX
+
+For a mass near 17 MeV/c², the result should be on the order of a few tens of femtometers or less, and must be calculated by the software rather than hard-coded.
+
+Visualize:
+
+Vee(r)
+Vpp(r)
+Vpn(r)
+Vnn(r)
+
+Add a logarithmic scale.
+
+==================================================
+IPC
+==================================================
+
+Create IPCModel.
+
+Plan for:
+
+E0
+E1
+M1
+
+Separate:
+
+phase space
+nuclear form factors
+transition amplitude
+pair creation
+detector acceptance
+
+The first prototype may use documented parametric models.
+
+Any approximation must be clearly indicated in the interface:
+
+"Approximate model"
+
+The engine must later allow these components to be replaced with more accurate nuclear calculations without rewriting the application.
+
+==================================================
+NUCLEAR ATLAS
+==================================================
+
+Create NuclearAtlas.
+
+Plan to include, among others:
+
+2H
+3H
+3He
+4He
+8Be
+12C
+
+Each NuclearTransition contains:
+
+isotope
+excitationEnergy
+initialSpinParity
+finalSpinParity
+transitionType
+protonNumber
+neutronNumber
+
+Do not invent physical values that have not been provided.
+
+Create infrastructure for loading values from versioned JSON files.
+
+==================================================
+MONTE CARLO
+==================================================
+
+Create MonteCarloEngine.
+
+Options:
+
+numberOfEvents
+randomSeed
+threadCount
+model
+reaction
+detectorResolution
+
+Use:
+
+std::jthread
+stop_token
+
+to allow clean cancellation.
+
+Create a reproducible RNG.
+
+Support:
+
+1,000
+10,000
+100,000
+1,000,000+
+
+events, subject to available resources.
+
+Display:
+
+progress
+events/s
+elapsed time
+estimated remaining time when it can be reasonably determined.
+
+Never block the UI thread.
+
+==================================================
+DETECTOR SIMULATION
+==================================================
+
+Create DetectorModel with:
+
+angularResolution
+energyResolution
+acceptance
+efficiency
+deadRegions
+energyThreshold
+
+Pipeline:
+
+Truth Event
+ ->
+Detector Smearing
+ ->
+Acceptance
+ ->
+Reconstructed Event
+
+Allow overlays of:
+
+Truth
+Reconstructed
+
+to see the instrumental effect.
+
+Plan for a future interface to Geant4.
+
+Do not implement fake Geant4.
+
+==================================================
+CHARTS
+==================================================
+
+Create an infrastructure for high-performance scientific charts.
+
+Required charts:
+
+1D histogram
+2D histogram
+scatter plot
+line plot
+heat map
+confidence contour
+
+Main charts:
+
+Invariant Mass
+Opening Angle
+Energy Sum
+Electron vs Positron Energy
+m_ee vs angle
+Yukawa Potential
+Parameter Space
+Likelihood Surface
+Residuals
+Signal / Background
+
+Features:
+
+zoom
+pan
+reset
+crosshair
+tooltip
+image export
+CSV export
+log scale
+linear scale
+series selection
+
+Rendering must remain smooth for large datasets.
+
+If a third-party charting library is used:
+- choose a maintained library;
+- isolate the dependency behind an interface;
+- document the choice.
+
+==================================================
+PARAMETER SPACE EXPLORER
+==================================================
+
+Possible axes:
+
+mass
+width
+ge
+gp
+gn
+gp/gn
+branching ratio
+
+Create scans:
+
+1D
+2D
+multi-parameter.
+
+Display:
+
+allowed
+disfavored
+excluded
+unknown/not evaluated
+
+Never call a region "allowed" simply because it has not yet been tested.
+
+==================================================
+STATISTICS
+==================================================
+
+Create:
+
+PoissonLikelihood
+ChiSquare
+ProfileLikelihood
+BayesianPosterior
+
+Initial support:
+
+Poisson likelihood:
+
+L = product_i
+(mu_i^n_i * exp(-mu_i) / n_i!)
+
+For calculations, preferably work with log(L) to avoid numerical problems.
+
+Create:
+
+NullHypothesis
+SignalHypothesis
+
+Calculate when justified:
+
+log likelihood
+likelihood ratio
+chi-square
+p-value
+confidence interval
+
+Clearly distinguish:
+
+local significance
+global significance
+
+Never convert an arbitrary difference into "sigma".
+
+Plan for the look-elsewhere effect correction.
+
+==================================================
+PSEUDO-EXPERIMENTS
+==================================================
+
+Create PseudoExperimentEngine.
+
+Allow:
+
+Generate under H0
+Generate under H1
+Fit H0
+Fit H1
+Compare
+
+Perform N pseudo-experiments.
+
+Display:
+
+test statistic distribution
+expected significance
+false positive rate
+statistical power.
+
+==================================================
+SYSTEMATIC UNCERTAINTIES
+==================================================
+
+Create nuisance parameters for:
+
+energyScale
+angularScale
+resolution
+efficiency
+backgroundNormalization
+
+Allow:
+
+Gaussian priors
+profiling
+marginalization
+
+Display separately:
+
+statistical uncertainty
+systematic uncertainty.
+
+==================================================
+EXPERIMENT DESIGNER
+==================================================
+
+Create a module to search for the most discriminating virtual experiment.
+
+Parameters:
+
+isotope
+transition
+beamEnergy
+detectorResolution
+angularAcceptance
+eventCount
+
+Metrics:
+
+expected likelihood ratio
+expected discovery sensitivity
+expected exclusion sensitivity
+KL divergence
+
+The engine must search for:
+
+argmax ExperimentalSensitivity(configuration)
+
+with configurable constraints.
+
+==================================================
+GLOBAL FIT
+==================================================
+
+Create GlobalFitEngine.
+
+It must be able to combine multiple datasets.
+
+Conceptual example:
+
+GlobalLogLikelihood =
+LL_Be8 +
+LL_He4 +
+LL_C12 +
+LL_ee +
+constraints
+
+Each dataset must retain:
+provenance
+version
+uncertainties
+metadata.
+
+Do not provide fictitious experimental data.
+
+==================================================
+FIFTH FORCE MODEL EXPLORER
+==================================================
+
+Create a generic architecture independent of X17.
+
+Base class / interface:
+
+ForceMediator
+
+Initial implementations:
+
+ScalarMediator
+PseudoScalarMediator
+VectorMediator
+AxialVectorMediator
+
+Parameters:
+
+mass
+width
+spin
+parity
+
+couplings:
+
+electron
+proton
+neutron
+
+Architecture planned for future extension to:
+
+muon
+neutrino
+up quark
+down quark
+dark matter
+
+The software must be able to compare:
+
+Standard Model only
+vs
+Standard Model + mediator.
+
+==================================================
+PHYSICS CONSISTENCY ENGINE
+==================================================
+
+Create PhysicsConsistencyEngine.
+
+It must automatically check:
+
+mass > 0
+width >= 0
+physical branching ratios
+energy thresholds
+four-momentum conservation
+valid parameter ranges
+finite numerical output
+
+and report:
+
+Valid
+Warning
+Invalid
+
+with an explanation.
+
+==================================================
+REPRODUCIBILITY
+==================================================
+
+Each simulation must store:
+
+random seed
+software version
+git commit if available
+physics parameters
+detector parameters
+date
+model version
+dataset version
+
+Create:
+
+SimulationManifest
+
+JSON export.
+
+Goal:
+a simulation must be reproducible.
+
+==================================================
+PROJECT FILE
+==================================================
+
+Create a format:
+
+.x17project
+
+based on JSON.
+
+It must store:
+
+simulation settings
+models
+couplings
+experiments
+dataset references
+layout preferences
+results metadata
+
+Large binary data may be stored separately.
+
+==================================================
+EXPORT
+==================================================
+
+Support:
+
+CSV
+JSON
+PNG
+SVG where appropriate.
+
+Plan for later:
+HDF5
+ROOT.
+
+==================================================
+PERFORMANCE
+==================================================
+
+Separate:
+
+UI thread
+simulation workers
+file I/O
+statistics workers
+
+No long-running physics calculations in the UI thread.
+
+Create a system:
+
+SimulationJob
+JobQueue
+CancellationToken
+
+Display memory usage and progress.
+
+Plan for SIMD where it provides a measurable benefit.
+
+Do not optimize prematurely.
+
+Create benchmarks before optimization.
+
+==================================================
+GPU
+==================================================
+
+Prepare an abstraction:
+
+ComputeBackend
+
+implementations:
+
+CPUBackend
+GPUBackend
+
+The CPU must work first.
+
+Plan for a future DirectCompute/Direct3D 12 backend or another suitable Windows mechanism.
+
+Do not depend on the GPU for the correctness of scientific results.
+
+CPU and GPU results must be comparable numerically.
+
+==================================================
+WINDOWS 11
+==================================================
+
+Use modern Windows capabilities appropriately when they genuinely add value:
+
+- Windows App SDK;
+- WinUI 3;
+- Mica;
+- app notifications where relevant;
+- modern dialogs;
+- file pickers;
+- AppWindow APIs;
+- DPI awareness;
+- multi-window readiness for extension;
+- clipboard;
+- sharing/export where appropriate.
+
+Plan for MSIX for final distribution.
+
+Do not request administrator privileges unnecessarily.
+
+==================================================
+ACCESSIBILITY
+==================================================
+
+All controls must have:
+
+AutomationProperties.Name
+tooltips where useful
+keyboard navigation
+focus indicators
+sufficient contrast.
+
+Charts must have:
+title;
+axes;
+units;
+an available text description.
+
+==================================================
+PERSISTENCE AND CRASH RECOVERY
+==================================================
+
+Autosave important settings.
+
+In the event of an unexpected shutdown:
+offer to restore the most recent recoverable session.
+
+Never treat an incomplete result as a completed simulation.
+
+==================================================
+LOGGING
+==================================================
+
+Create Logger with levels:
+
+Trace
+Debug
+Info
+Warning
+Error
+Critical
+
+Create a Diagnostic Console panel.
+
+Do not show unnecessary internal information to ordinary users.
+
+==================================================
+TESTS
+==================================================
+
+Use a maintained C++ test framework appropriate for the project.
+
+Required tests:
+
+FourVector
+LorentzBoost
+InvariantMass
+TwoBodyDecay
+YukawaRange
+YukawaPotential
+MonteCarloReproducibility
+PoissonLikelihood
+ParameterValidation
+Serialization
+
+Important test:
+
+for X -> e+e-,
+invariant-mass reconstruction must recover mX within the expected numerical tolerance before detector smearing.
+
+==================================================
+SCIENTIFIC VALIDATION
+==================================================
+
+Create:
+
+ValidationSuite
+
+It must be able to run:
+
+EnergyMomentumConservation
+InvariantMassRecovery
+LorentzInvariance
+MonteCarloConvergence
+KnownLimitTests
+
+For each validation:
+
+PASS
+WARNING
+FAIL
+
+with an explicit numerical tolerance.
+
+==================================================
+SPECIAL UX: THEORY / SIMULATION / DATA
+==================================================
+
+Each chart must clearly identify its provenance:
+
+THEORY
+SIMULATION
+EXPERIMENTAL DATA
+
+Never visually mix the three without a legend.
+
+==================================================
+RESULTS TAB
+==================================================
+
+Create an automatic scientific report containing:
+
+Model tested
+Parameters
+Data sources
+Simulation configuration
+Fit quality
+Uncertainties
+Systematics
+Significance
+Constraints
+Warnings
+Reproducibility information
+
+Add:
+
+Copy Summary
+Export JSON
+Export CSV
+Export Figure
+
+==================================================
+ABOUT
+==================================================
+
+Display:
+
+X17 Force Lab
+
+Scientific simulation and hypothesis-testing environment.
+
+Add a disclaimer:
+
+"X17 is a hypothetical particle. This software is intended for computational modelling, simulation and hypothesis testing. Simulation output does not constitute experimental evidence."
+
+==================================================
+DOCUMENTATION
+==================================================
+
+Create:
+
+README.md
+BUILDING.md
+ARCHITECTURE.md
+PHYSICS.md
+VALIDATION.md
+DATA_FORMAT.md
+CONTRIBUTING.md
+
+PHYSICS.md must document all equations actually implemented.
+
+Each equation must state:
+
+assumptions
+units
+reference/provenance if applicable
+known limitations.
+
+==================================================
+DEVELOPMENT METHOD
+==================================================
+
+Do not generate the entire software in a single file.
+
+Proceed in phases.
+
+PHASE 1
+Create the solution/project + WinUI 3 + MVC structure.
+
+Compile.
+
+PHASE 2
+Create the Windows 11 interface and navigation.
+
+Compile.
+
+PHASE 3
+Create core physics:
+FourVector
+Lorentz transformations
+X17
+TwoBodyDecay
+InvariantMass.
+
+Create tests.
+
+Compile and run tests.
+
+PHASE 4
+Create MonteCarloEngine.
+
+Test reproducibility.
+
+PHASE 5
+Create charts.
+
+PHASE 6
+Create IPCModel.
+
+PHASE 7
+Create StatisticalEngine.
+
+PHASE 8
+Create ParameterSpaceExplorer.
+
+PHASE 9
+Create NuclearAtlas.
+
+PHASE 10
+Create FifthForceModelExplorer.
+
+PHASE 11
+Create ExperimentDesigner.
+
+PHASE 12
+Create persistence/export/reports.
+
+AT THE END OF EACH PHASE:
+
+1. compile;
+2. fix all errors;
+3. run the tests;
+4. fix any failing tests;
+5. launch the application when appropriate;
+6. verify the interface;
+7. only then continue.
+
+Ask me for confirmation only when an impossible-to-infer decision genuinely blocks development.
+
+==================================================
+FIRST TASK
+==================================================
+
+Start now.
+
+1. Inspect the current folder.
+2. Identify the MSVC, Windows SDK, and Windows App SDK tools present.
+3. Create the project architecture.
+4. Configure C++23.
+5. Create the WinUI 3 application.
+6. Implement the MVC shell.
+7. Create MainWindow with Mica + TitleBar + NavigationView.
+8. Create the main pages as empty but functional pages.
+9. Create the first FourVector model.
+10. Create its tests.
+11. Compile.
+12. Fix any errors.
+13. Run the tests.
+14. Then provide an exact summary of the files created, what compiles, the tests that passed, and the next phase.
+
+Never simulate the result of a command.
+Never claim that a build or test succeeded without actually running it.
+Never replace an error with silent pseudocode.
+If a requested Windows API is unavailable in the installed SDK, use a compatible stable API and document the difference.

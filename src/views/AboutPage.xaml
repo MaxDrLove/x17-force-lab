@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="X17ForceLab.AboutPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Page.Resources>
+        <Style x:Key="InfoLabelStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+            <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+        </Style>
+        <Style x:Key="InfoValueStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+            <Setter Property="IsTextSelectionEnabled" Value="True" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer>
+        <StackPanel Style="{StaticResource X17PageRootPanelStyle}">
+            <TextBlock x:Name="PageTitle" Style="{StaticResource X17PageTitleStyle}" />
+            <TextBlock x:Name="PageSubtitle" Style="{StaticResource X17PageSubtitleStyle}" />
+
+            <Border Style="{StaticResource X17CardStyle}">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="X17 Force Lab" Style="{StaticResource TitleLargeTextBlockStyle}" />
+                    <TextBlock Text="Scientific simulation and hypothesis-testing environment." Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <InfoBar
+                IsOpen="True"
+                IsClosable="False"
+                Severity="Warning"
+                Title="Disclaimer"
+                Message="X17 is a hypothetical particle. This software is intended for computational modelling, simulation and hypothesis testing. Simulation output does not constitute experimental evidence."
+                AutomationProperties.Name="Scientific disclaimer" />
+
+            <TextBlock Text="Build information" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <Grid ColumnSpacing="24" RowSpacing="8" AutomationProperties.Name="Build information">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="Version" Style="{StaticResource InfoLabelStyle}" />
+                    <TextBlock Grid.Row="0" Grid.Column="1" x:Name="VersionText" Style="{StaticResource InfoValueStyle}" />
+                    <TextBlock Grid.Row="1" Text="Configuration" Style="{StaticResource InfoLabelStyle}" />
+                    <TextBlock Grid.Row="1" Grid.Column="1" x:Name="ConfigurationText" Style="{StaticResource InfoValueStyle}" />
+                    <TextBlock Grid.Row="2" Text="Architecture" Style="{StaticResource InfoLabelStyle}" />
+                    <TextBlock Grid.Row="2" Grid.Column="1" x:Name="ArchitectureText" Style="{StaticResource InfoValueStyle}" />
+                    <TextBlock Grid.Row="3" Text="Compiler" Style="{StaticResource InfoLabelStyle}" />
+                    <TextBlock Grid.Row="3" Grid.Column="1" x:Name="CompilerText" Style="{StaticResource InfoValueStyle}" />
+                    <TextBlock Grid.Row="4" Text="C++ standard" Style="{StaticResource InfoLabelStyle}" />
+                    <TextBlock Grid.Row="4" Grid.Column="1" x:Name="CppStandardText" Style="{StaticResource InfoValueStyle}" />
+                    <TextBlock Grid.Row="5" Text="Windows App SDK (build)" Style="{StaticResource InfoLabelStyle}" />
+                    <TextBlock Grid.Row="5" Grid.Column="1" x:Name="WinAppSdkText" Style="{StaticResource InfoValueStyle}" />
+                    <TextBlock Grid.Row="6" Text="Windows App Runtime (loaded)" Style="{StaticResource InfoLabelStyle}" />
+                    <TextBlock Grid.Row="6" Grid.Column="1" x:Name="RuntimeText" Style="{StaticResource InfoValueStyle}" />
+                </Grid>
+            </Border>
+
+            <TextBlock Text="Provenance labels" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <StackPanel x:Name="ProvenanceList" Spacing="8" AutomationProperties.Name="Provenance labels" />
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

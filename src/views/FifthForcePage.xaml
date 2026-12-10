@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="X17ForceLab.FifthForcePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <StackPanel Style="{StaticResource X17PageRootPanelStyle}">
+            <TextBlock x:Name="PageTitle" Style="{StaticResource X17PageTitleStyle}" />
+            <TextBlock x:Name="PageSubtitle" Style="{StaticResource X17PageSubtitleStyle}" />
+            <InfoBar
+                IsOpen="True"
+                IsClosable="False"
+                Title="Generic central-potential approximation"
+                Message="Scalar and vector mediators use a static central Yukawa potential. Pseudoscalar and axial-vector exchanges are spin-dependent and are not calculated. Inputs are user-supplied; this is not an experimental constraint."
+                AutomationProperties.Name="Fifth-force model limitations" />
+            <TextBlock Text="Mediator and interaction inputs" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <Grid ColumnSpacing="16" RowSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <ComboBox x:Name="MediatorTypeBox" Header="Mediator model" SelectedIndex="0"
+                              AutomationProperties.Name="Mediator model">
+                        <ComboBoxItem Content="Scalar" />
+                        <ComboBoxItem Content="Pseudoscalar" />
+                        <ComboBoxItem Content="Vector" />
+                        <ComboBoxItem Content="Axial vector" />
+                    </ComboBox>
+                    <NumberBox x:Name="MediatorMassBox" Grid.Column="1" Header="Mediator mass (MeV/c²)"
+                               AutomationProperties.Name="Mediator mass" />
+                    <NumberBox x:Name="MediatorWidthBox" Grid.Row="1" Header="Mediator width (MeV, optional)"
+                               AutomationProperties.Name="Mediator width" />
+                    <NumberBox x:Name="SeparationBox" Grid.Row="1" Grid.Column="1"
+                               Header="Particle separation (fm)"
+                               AutomationProperties.Name="Particle separation" />
+                    <ComboBox x:Name="SourceSpeciesBox" Grid.Row="2" Header="Source particle" SelectedIndex="0"
+                              AutomationProperties.Name="Source particle">
+                        <ComboBoxItem Content="Electron" />
+                        <ComboBoxItem Content="Proton" />
+                        <ComboBoxItem Content="Neutron" />
+                    </ComboBox>
+                    <ComboBox x:Name="TestSpeciesBox" Grid.Row="2" Grid.Column="1" Header="Test particle" SelectedIndex="1"
+                              AutomationProperties.Name="Test particle">
+                        <ComboBoxItem Content="Electron" />
+                        <ComboBoxItem Content="Proton" />
+                        <ComboBoxItem Content="Neutron" />
+                    </ComboBox>
+                    <NumberBox x:Name="ElectronCouplingBox" Grid.Row="3" Header="Electron coupling (dimensionless)"
+                               AutomationProperties.Name="Mediator electron coupling" />
+                    <NumberBox x:Name="ProtonCouplingBox" Grid.Row="3" Grid.Column="1"
+                               Header="Proton coupling (dimensionless)"
+                               AutomationProperties.Name="Mediator proton coupling" />
+                    <NumberBox x:Name="NeutronCouplingBox" Grid.Row="4" Header="Neutron coupling (dimensionless)"
+                               AutomationProperties.Name="Mediator neutron coupling" />
+                </Grid>
+            </Border>
+            <Button x:Name="CalculatePotentialButton" Content="Calculate Yukawa potential"
+                    Style="{StaticResource AccentButtonStyle}"
+                    AutomationProperties.Name="Calculate Yukawa potential"
+                    Click="CalculatePotentialButton_Click" />
+            <InfoBar x:Name="PotentialErrorInfoBar" IsOpen="False" IsClosable="False"
+                     Severity="Error" Title="Potential unavailable"
+                     AutomationProperties.Name="Yukawa potential error" />
+            <TextBlock x:Name="PotentialSummaryText" Text="No potential calculation has been run."
+                       Style="{StaticResource SubtitleTextBlockStyle}" />
+            <TextBlock x:Name="PotentialDetailsText" Style="{StaticResource X17MetricNoteStyle}" />
+
+            <TextBlock Text="Potential curves" Style="{StaticResource X17SectionHeaderStyle}" />
+            <TextBlock Style="{StaticResource X17MetricNoteStyle}" TextWrapping="Wrap"
+                       Text="V_ee, V_pp, V_pn and V_nn use the mediator model, mass, width and couplings above; a pair whose coupling is not set is not drawn and no value is substituted. Leave a separation bound empty to use 0.01 λ (minimum) or 10 λ (maximum), where λ = ħc/(m c²) is computed from the mediator mass. The logarithmic potential axis shows |V| and states the sign in the legend." />
+            <Border Style="{StaticResource X17CardStyle}">
+                <Grid ColumnSpacing="16" RowSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <NumberBox x:Name="MinimumSeparationBox" Header="Minimum separation (fm, optional)"
+                               AutomationProperties.Name="Minimum separation" />
+                    <NumberBox x:Name="MaximumSeparationBox" Grid.Column="1" Header="Maximum separation (fm, optional)"
+                               AutomationProperties.Name="Maximum separation" />
+                    <ComboBox x:Name="SeparationScaleBox" Grid.Row="1" Header="Separation axis" SelectedIndex="1"
+                              AutomationProperties.Name="Separation axis scale"
+                              SelectionChanged="CurveScale_SelectionChanged">
+                        <ComboBoxItem Content="Linear" />
+                        <ComboBoxItem Content="Logarithmic" />
+                    </ComboBox>
+                    <ComboBox x:Name="PotentialScaleBox" Grid.Row="1" Grid.Column="1" Header="Potential axis" SelectedIndex="1"
+                              AutomationProperties.Name="Potential axis scale"
+                              SelectionChanged="CurveScale_SelectionChanged">
+                        <ComboBoxItem Content="Linear (signed V)" />
+                        <ComboBoxItem Content="Logarithmic (|V|)" />
+                    </ComboBox>
+                </Grid>
+            </Border>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="PlotCurvesButton" Content="Plot potential curves"
+                        Style="{StaticResource AccentButtonStyle}"
+                        AutomationProperties.Name="Plot potential curves"
+                        Click="PlotCurvesButton_Click" />
+                <Button x:Name="ExportCurvesCsvButton" Content="Export CSV" IsEnabled="False"
+                        AutomationProperties.Name="Export potential curves as CSV"
+                        Click="ExportCurvesCsvButton_Click" />
+                <Button x:Name="ExportCurvesSvgButton" Content="Export SVG" IsEnabled="False"
+                        AutomationProperties.Name="Export potential curves as SVG"
+                        Click="ExportCurvesSvgButton_Click" />
+            </StackPanel>
+            <InfoBar x:Name="CurvesErrorInfoBar" IsOpen="False" IsClosable="False"
+                     Severity="Error" Title="Potential curves unavailable"
+                     AutomationProperties.Name="Potential curves error" />
+            <TextBlock x:Name="CurvesSummaryText" Text="No potential curves have been plotted."
+                       Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+            <TextBlock x:Name="CurvesNotesText" Style="{StaticResource X17MetricNoteStyle}" TextWrapping="Wrap" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <StackPanel Spacing="8">
+                    <Canvas
+                        x:Name="CurvesCanvas"
+                        Height="380"
+                        HorizontalAlignment="Stretch"
+                        Background="Transparent"
+                        AutomationProperties.Name="Yukawa potential curves"
+                        SizeChanged="CurvesCanvas_SizeChanged"
+                        PointerMoved="CurvesCanvas_PointerMoved" />
+                    <TextBlock x:Name="CurvesTooltipText" Style="{StaticResource X17MetricNoteStyle}"
+                               Text="Plot the curves, then hover over the chart to read V(r)." />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

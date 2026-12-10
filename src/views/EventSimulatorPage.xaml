@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="X17ForceLab.EventSimulatorPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Page.Resources>
+        <Style x:Key="SimulationNumberBoxStyle" TargetType="NumberBox">
+            <Setter Property="SpinButtonPlacementMode" Value="Inline" />
+            <Setter Property="AcceptsExpression" Value="False" />
+            <Setter Property="ValidationMode" Value="InvalidInputOverwritten" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer>
+        <StackPanel Style="{StaticResource X17PageRootPanelStyle}">
+            <TextBlock x:Name="PageTitle" Style="{StaticResource X17PageTitleStyle}" />
+            <TextBlock x:Name="PageSubtitle" Style="{StaticResource X17PageSubtitleStyle}" />
+
+            <InfoBar
+                x:Name="SamplingInfoBar"
+                IsOpen="True"
+                IsClosable="False"
+                Severity="Informational"
+                Title="Sampling assumption"
+                Message="This prototype uses an isotropic phase-space approximation. It is not a spin-dependent X17 prediction."
+                AutomationProperties.Name="Monte Carlo approximation notice" />
+
+            <TextBlock Text="Simulation setup" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <Grid ColumnSpacing="16" RowSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <NumberBox
+                        x:Name="EventCountBox"
+                        Style="{StaticResource SimulationNumberBoxStyle}"
+                        Header="Number of events"
+                        Value="1000"
+                        Minimum="1"
+                        Maximum="1000000"
+                        SmallChange="100"
+                        AutomationProperties.Name="Number of events"
+                        ToolTipService.ToolTip="Number of e+e- events to generate (1 to 1,000,000)" />
+                    <NumberBox
+                        x:Name="RandomSeedBox"
+                        Grid.Column="1"
+                        Style="{StaticResource SimulationNumberBoxStyle}"
+                        Header="Random seed"
+                        Value="17"
+                        Minimum="0"
+                        Maximum="2147483647"
+                        SmallChange="1"
+                        AutomationProperties.Name="Random seed"
+                        ToolTipService.ToolTip="Fixed seeds make this run reproducible" />
+                    <NumberBox
+                        x:Name="ThreadCountBox"
+                        Grid.Row="1"
+                        Style="{StaticResource SimulationNumberBoxStyle}"
+                        Header="Worker threads"
+                        Value="4"
+                        Minimum="1"
+                        Maximum="64"
+                        SmallChange="1"
+                        AutomationProperties.Name="Worker threads"
+                        ToolTipService.ToolTip="Number of CPU workers" />
+                    <TextBlock
+                        x:Name="ParentMassText"
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource X17MetricNoteStyle}"
+                        AutomationProperties.Name="Configured parent mass" />
+                </Grid>
+            </Border>
+
+            <TextBlock Text="Physics model" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <Grid ColumnSpacing="16" RowSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <ComboBox
+                        x:Name="AngularModelSelector"
+                        Header="Angular model"
+                        SelectedIndex="0"
+                        HorizontalAlignment="Stretch"
+                        AutomationProperties.Name="Angular model"
+                        ToolTipService.ToolTip="Rest-frame electron angular distribution used to generate events"
+                        SelectionChanged="PhysicsSetting_SelectionChanged">
+                        <ComboBoxItem Content="Isotropic phase-space approximation" />
+                        <ComboBoxItem Content="Spin/polarization model" />
+                    </ComboBox>
+                    <ComboBox
+                        x:Name="PolarizationSelector"
+                        Grid.Column="1"
+                        Header="Polarization state"
+                        SelectedIndex="0"
+                        HorizontalAlignment="Stretch"
+                        AutomationProperties.Name="Polarization state"
+                        ToolTipService.ToolTip="Spin projection of a spin-1 boson on the quantization axis (flight direction, or lab +z at rest)"
+                        SelectionChanged="PhysicsSetting_SelectionChanged">
+                        <ComboBoxItem Content="Unpolarized" />
+                        <ComboBoxItem Content="Longitudinal (m = 0)" />
+                        <ComboBoxItem Content="Transverse (m = ±1)" />
+                    </ComboBox>
+                    <NumberBox
+                        x:Name="ParentKineticEnergyBox"
+                        Grid.Row="1"
+                        Style="{StaticResource SimulationNumberBoxStyle}"
+                        Header="Parent kinetic energy (MeV)"
+                        Value="0"
+                        Minimum="0"
+                        Maximum="1000000"
+                        SmallChange="1"
+                        AutomationProperties.Name="Parent kinetic energy"
+                        ToolTipService.ToolTip="USER INPUT: lab-frame kinetic energy of the decaying boson; 0 = decay at rest" />
+                    <ComboBox
+                        x:Name="ParentDirectionSelector"
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Header="Parent direction"
+                        SelectedIndex="0"
+                        HorizontalAlignment="Stretch"
+                        AutomationProperties.Name="Parent direction"
+                        ToolTipService.ToolTip="Direction of flight of the boson in the lab (ignored at rest)">
+                        <ComboBoxItem Content="Along lab +z" />
+                        <ComboBoxItem Content="Isotropic in lab" />
+                    </ComboBox>
+                    <TextBlock
+                        x:Name="SpinParityText"
+                        Grid.Row="2"
+                        Grid.ColumnSpan="2"
+                        TextWrapping="Wrap"
+                        Style="{StaticResource X17MetricNoteStyle}" />
+                </Grid>
+            </Border>
+
+            <TextBlock Text="Detector response" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <StackPanel Spacing="12">
+                    <ToggleSwitch
+                        x:Name="DetectorToggle"
+                        Header="Parametric detector (simplified)"
+                        OffContent="Truth level only"
+                        OnContent="Apply detector response"
+                        AutomationProperties.Name="Apply detector response"
+                        Toggled="DetectorToggle_Toggled" />
+                    <Grid x:Name="DetectorParametersGrid" ColumnSpacing="16" RowSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <NumberBox
+                            x:Name="AngularResolutionBox"
+                            Style="{StaticResource SimulationNumberBoxStyle}"
+                            Header="Angular resolution (mrad)"
+                            Value="0"
+                            Minimum="0"
+                            Maximum="1000"
+                            SmallChange="1"
+                            AutomationProperties.Name="Angular resolution"
+                            ToolTipService.ToolTip="Gaussian width of the direction smearing in each transverse direction" />
+                        <NumberBox
+                            x:Name="EnergyResolutionBox"
+                            Grid.Column="1"
+                            Style="{StaticResource SimulationNumberBoxStyle}"
+                            Header="Energy resolution (% of E)"
+                            Value="0"
+                            Minimum="0"
+                            Maximum="100"
+                            SmallChange="0.5"
+                            AutomationProperties.Name="Energy resolution"
+                            ToolTipService.ToolTip="Relative Gaussian energy resolution sigma_E / E, in percent" />
+                        <NumberBox
+                            x:Name="EfficiencyBox"
+                            Grid.Column="2"
+                            Style="{StaticResource SimulationNumberBoxStyle}"
+                            Header="Per-lepton efficiency"
+                            Value="1"
+                            Minimum="0"
+                            Maximum="1"
+                            SmallChange="0.01"
+                            AutomationProperties.Name="Per-lepton efficiency"
+                            ToolTipService.ToolTip="Probability in [0, 1] that an accepted lepton is detected" />
+                        <NumberBox
+                            x:Name="AcceptanceMinBox"
+                            Grid.Row="1"
+                            Style="{StaticResource SimulationNumberBoxStyle}"
+                            Header="Polar acceptance min (deg)"
+                            Value="0"
+                            Minimum="0"
+                            Maximum="180"
+                            SmallChange="1"
+                            AutomationProperties.Name="Polar acceptance minimum"
+                            ToolTipService.ToolTip="Smallest accepted lab polar angle, measured from +z" />
+                        <NumberBox
+                            x:Name="AcceptanceMaxBox"
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Style="{StaticResource SimulationNumberBoxStyle}"
+                            Header="Polar acceptance max (deg)"
+                            Value="180"
+                            Minimum="0"
+                            Maximum="180"
+                            SmallChange="1"
+                            AutomationProperties.Name="Polar acceptance maximum"
+                            ToolTipService.ToolTip="Largest accepted lab polar angle, measured from +z" />
+                        <NumberBox
+                            x:Name="ThresholdBox"
+                            Grid.Row="1"
+                            Grid.Column="2"
+                            Style="{StaticResource SimulationNumberBoxStyle}"
+                            Header="Kinetic-energy threshold (MeV)"
+                            Value="0"
+                            Minimum="0"
+                            Maximum="1000000"
+                            SmallChange="0.1"
+                            AutomationProperties.Name="Kinetic-energy threshold"
+                            ToolTipService.ToolTip="Minimum reconstructed kinetic energy E - m_e of each lepton" />
+                    </Grid>
+                    <CheckBox
+                        x:Name="DeadRegionCheckBox"
+                        Content="Dead region"
+                        AutomationProperties.Name="Enable dead region"
+                        Checked="DeadRegionCheckBox_Changed"
+                        Unchecked="DeadRegionCheckBox_Changed" />
+                    <Grid x:Name="DeadRegionGrid" ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <NumberBox
+                            x:Name="DeadThetaMinBox"
+                            Style="{StaticResource SimulationNumberBoxStyle}"
+                            Header="Theta min (deg)"
+                            Value="0"
+                            Minimum="0"
+                            Maximum="180"
+                            AutomationProperties.Name="Dead region theta minimum" />
+                        <NumberBox
+                            x:Name="DeadThetaMaxBox"
+                            Grid.Column="1"
+                            Style="{StaticResource SimulationNumberBoxStyle}"
+                            Header="Theta max (deg)"
+                            Value="0"
+                            Minimum="0"
+                            Maximum="180"
+                            AutomationProperties.Name="Dead region theta maximum" />
+                        <NumberBox
+                            x:Name="DeadPhiMinBox"
+                            Grid.Column="2"
+                            Style="{StaticResource SimulationNumberBoxStyle}"
+                            Header="Phi min (deg)"
+                            Value="-180"
+                            Minimum="-180"
+                            Maximum="180"
+                            AutomationProperties.Name="Dead region phi minimum" />
+                        <NumberBox
+                            x:Name="DeadPhiMaxBox"
+                            Grid.Column="3"
+                            Style="{StaticResource SimulationNumberBoxStyle}"
+                            Header="Phi max (deg)"
+                            Value="180"
+                            Minimum="-180"
+                            Maximum="180"
+                            AutomationProperties.Name="Dead region phi maximum" />
+                    </Grid>
+                    <TextBlock
+                        TextWrapping="Wrap"
+                        Style="{StaticResource X17MetricNoteStyle}"
+                        Text="USER INPUT | Simplified parametric response: Gaussian direction and energy smearing, polar acceptance, dead region, kinetic-energy threshold and per-lepton efficiency. No material, multiple scattering, bremsstrahlung or magnetic field is simulated, and it is not a Geant4 simulation." />
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button
+                    x:Name="RunButton"
+                    Style="{StaticResource AccentButtonStyle}"
+                    Content="Run simulation"
+                    AutomationProperties.Name="Run simulation"
+                    Click="RunButton_Click" />
+                <Button
+                    x:Name="CancelButton"
+                    Content="Cancel"
+                    IsEnabled="False"
+                    AutomationProperties.Name="Cancel simulation"
+                    Click="CancelButton_Click" />
+            </StackPanel>
+
+            <InfoBar x:Name="RunInfoBar" IsClosable="False" AutomationProperties.Name="Simulation message" />
+
+            <TextBlock Text="Run status" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <ProgressRing
+                        x:Name="SimulationProgressRing"
+                        Width="24"
+                        Height="24"
+                        IsActive="False"
+                        VerticalAlignment="Top"
+                        AutomationProperties.Name="Simulation progress" />
+                    <StackPanel Grid.Column="1" Spacing="6">
+                        <TextBlock x:Name="RunStatusText" Style="{StaticResource SubtitleTextBlockStyle}" Text="Not run" />
+                        <ProgressBar
+                            x:Name="SimulationProgressBar"
+                            Minimum="0"
+                            Maximum="100"
+                            Value="0"
+                            AutomationProperties.Name="Simulation completion" />
+                        <TextBlock x:Name="ProgressText" Style="{StaticResource X17MetricNoteStyle}" Text="No simulation has been run." />
+                        <TextBlock x:Name="ResultSummaryText" Style="{StaticResource X17MetricNoteStyle}" TextWrapping="Wrap" />
+                        <TextBlock
+                            x:Name="DetectorSummaryText"
+                            Style="{StaticResource X17MetricNoteStyle}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <TextBlock Text="Simulation charts" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <StackPanel Spacing="12">
+                    <StackPanel Spacing="8">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <ComboBox
+                                x:Name="ChartTypeSelector"
+                                Header="Distribution"
+                                SelectedIndex="0"
+                                IsEnabled="False"
+                                AutomationProperties.Name="Simulation chart"
+                                SelectionChanged="ChartTypeSelector_SelectionChanged">
+                                <ComboBoxItem Content="Electron polar cosine" />
+                                <ComboBoxItem Content="Reconstructed mass" />
+                                <ComboBoxItem Content="Opening angle" />
+                                <ComboBoxItem Content="Electron energy" />
+                                <ComboBoxItem Content="Positron energy" />
+                                <ComboBoxItem Content="Energy sum" />
+                                <ComboBoxItem Content="Energy asymmetry" />
+                                <ComboBoxItem Content="Momentum imbalance" />
+                                <ComboBoxItem Content="Rest-frame cos(theta*)" />
+                                <ComboBoxItem Content="E- vs E+ (2D)" />
+                                <ComboBoxItem Content="Mass vs opening angle (2D)" />
+                            </ComboBox>
+                            <ComboBox
+                                x:Name="ChartScaleSelector"
+                                Header="X-axis scale"
+                                SelectedIndex="0"
+                                IsEnabled="False"
+                                AutomationProperties.Name="X-axis scale"
+                                SelectionChanged="ChartScaleSelector_SelectionChanged">
+                                <ComboBoxItem Content="Linear" />
+                                <ComboBoxItem x:Name="LogarithmicAxisOption" Content="Logarithmic" />
+                            </ComboBox>
+                            <CheckBox
+                                x:Name="ChartSeriesCheckBox"
+                                Content="SIMULATION series"
+                                IsChecked="True"
+                                IsEnabled="False"
+                                AutomationProperties.Name="Toggle SIMULATION chart series"
+                                Checked="ChartSeriesCheckBox_Checked"
+                                Unchecked="ChartSeriesCheckBox_Unchecked" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button
+                                x:Name="ZoomInButton"
+                                Content="Zoom in"
+                                IsEnabled="False"
+                                AutomationProperties.Name="Zoom chart in"
+                                Click="ZoomInButton_Click" />
+                            <Button
+                                x:Name="ZoomOutButton"
+                                Content="Zoom out"
+                                IsEnabled="False"
+                                AutomationProperties.Name="Zoom chart out"
+                                Click="ZoomOutButton_Click" />
+                            <Button
+                                x:Name="ResetChartButton"
+                                Content="Reset"
+                                IsEnabled="False"
+                                AutomationProperties.Name="Reset chart view"
+                                Click="ResetChartButton_Click" />
+                            <Button
+                                x:Name="ExportCsvButton"
+                                Content="Export CSV"
+                                IsEnabled="False"
+                                AutomationProperties.Name="Export chart as CSV"
+                                Click="ExportCsvButton_Click" />
+                            <Button
+                                x:Name="ExportSvgButton"
+                                Content="Export SVG"
+                                IsEnabled="False"
+                                AutomationProperties.Name="Export chart as SVG"
+                                Click="ExportSvgButton_Click" />
+                            <Button
+                                x:Name="ExportPngButton"
+                                Content="Export PNG"
+                                IsEnabled="False"
+                                AutomationProperties.Name="Export chart as PNG"
+                                Click="ExportPngButton_Click" />
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel x:Name="ChartExportRegion" Spacing="8"
+                                AutomationProperties.Name="Simulation chart export preview">
+                        <TextBlock x:Name="ChartTitleText" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <Canvas
+                            x:Name="ChartCanvas"
+                            Height="320"
+                            MinHeight="280"
+                            HorizontalAlignment="Stretch"
+                            Background="Transparent"
+                            AutomationProperties.Name="Simulation chart plot"
+                            SizeChanged="ChartCanvas_SizeChanged"
+                            PointerMoved="ChartCanvas_PointerMoved"
+                            PointerPressed="ChartCanvas_PointerPressed"
+                            PointerReleased="ChartCanvas_PointerReleased"
+                            PointerCanceled="ChartCanvas_PointerCanceled"
+                            PointerWheelChanged="ChartCanvas_PointerWheelChanged" />
+                        <TextBlock
+                            x:Name="ChartNoteText"
+                            TextWrapping="Wrap"
+                            Style="{StaticResource X17MetricNoteStyle}"
+                            Text="SIMULATION | Truth-level kinematics; detector response and smearing are not included." />
+                    </StackPanel>
+                    <TextBlock
+                        x:Name="ChartTooltipText"
+                        Style="{StaticResource X17MetricNoteStyle}"
+                        Text="Run a simulation to build a chart." />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,8 @@
+namespace X17ForceLab
+{
+    [default_interface]
+    runtimeclass ExperimentDesignerPage : Microsoft.UI.Xaml.Controls.Page
+    {
+        ExperimentDesignerPage();
+    }
+}

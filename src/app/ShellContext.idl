@@ -1,0 +1,8 @@
+namespace X17ForceLab
+{
+    // Opaque navigation parameter carrying the shell services (controller layer) to pages.
+    [default_interface]
+    runtimeclass ShellContext
+    {
+    }
+}

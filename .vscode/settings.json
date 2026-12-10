@@ -1,0 +1,63 @@
+{
+    "files.associations": {
+        "*.xaml": "xml",
+        "*.props": "xml",
+        "*.targets": "xml",
+        "*.vcxproj": "xml"
+    },
+    "files.eol": "\r\n",
+    "files.insertFinalNewline": true,
+    "files.trimTrailingWhitespace": true,
+    "files.exclude": {
+        "**/Generated Files": true
+    },
+    "search.exclude": {
+        "build/**": true,
+        "packages/**": true,
+        "vcpkg_installed/**": true,
+        ".tools/**": true,
+        "**/Generated Files/**": true
+    },
+    "C_Cpp.default.cppStandard": "c++23",
+    "C_Cpp.default.intelliSenseMode": "windows-msvc-x64",
+    "C_Cpp.default.windowsSdkVersion": "10.0.26100.0",
+    "C_Cpp.default.defines": [
+        "UNICODE",
+        "_UNICODE",
+        "NOMINMAX",
+        "_DEBUG",
+        "X17_VERSION_MAJOR=0",
+        "X17_VERSION_MINOR=1",
+        "X17_VERSION_PATCH=0"
+    ],
+    "C_Cpp.default.includePath": [
+        "${workspaceFolder}/src",
+        "${workspaceFolder}/src/app",
+        "${workspaceFolder}/src/Generated Files",
+        "${workspaceFolder}/src/Generated Files/app",
+        "${workspaceFolder}/src/Generated Files/views",
+        "${workspaceFolder}/packages/Microsoft.Windows.ImplementationLibrary.1.0.260126.7/include",
+        "${workspaceFolder}/packages/Microsoft.WindowsAppSDK.Runtime.2.7.0/include",
+        "${workspaceFolder}/vcpkg_installed/x64-windows/include"
+    ],
+    "C_Cpp.default.browse.path": [
+        "${workspaceFolder}/src/app",
+        "${workspaceFolder}/src/controllers",
+        "${workspaceFolder}/src/core",
+        "${workspaceFolder}/src/models",
+        "${workspaceFolder}/src/physics",
+        "${workspaceFolder}/src/utils",
+        "${workspaceFolder}/src/views",
+        "${workspaceFolder}/tests"
+    ],
+    "C_Cpp.default.browse.limitSymbolsToIncludedHeaders": true,
+    "C_Cpp.files.exclude": {
+        "**/.vscode": true,
+        "**/.vs": true,
+        "**/Generated Files": true,
+        "build": true,
+        "packages": true,
+        "vcpkg_installed": true,
+        ".tools": true
+    }
+}

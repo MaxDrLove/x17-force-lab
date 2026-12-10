@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="X17ForceLab.ExperimentDesignerPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <StackPanel Style="{StaticResource X17PageRootPanelStyle}" Spacing="12">
+            <TextBlock x:Name="PageTitle" Style="{StaticResource X17PageTitleStyle}" />
+            <TextBlock x:Name="PageSubtitle" Style="{StaticResource X17PageSubtitleStyle}" />
+            <InfoBar
+                IsOpen="True"
+                IsClosable="False"
+                Title="User-supplied predictions only"
+                Message="No experimental data or rate model is bundled. Supply H0/H1 predicted yields and their assumptions; results are Poisson calculations from those inputs, not experimental evidence."
+                AutomationProperties.Name="Experiment design limitations" />
+            <TextBlock Text="Candidate configuration" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <StackPanel Spacing="12">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="2*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="IsotopeBox" Header="Isotope label"
+                                 AutomationProperties.Name="Isotope label" />
+                        <TextBox x:Name="TransitionBox" Grid.Column="1" Header="Transition label"
+                                 AutomationProperties.Name="Transition label" />
+                        <TextBox x:Name="PredictionBasisBox" Grid.Column="2"
+                                 Header="Prediction source / assumptions"
+                                 AutomationProperties.Name="Prediction basis" />
+                    </Grid>
+                    <Grid ColumnSpacing="12" RowSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <NumberBox x:Name="BeamEnergyBox" Header="Beam energy (MeV)"
+                                   AutomationProperties.Name="Beam energy" />
+                        <NumberBox x:Name="ResolutionBox" Grid.Column="1" Header="Detector resolution (MeV)"
+                                   AutomationProperties.Name="Detector resolution" />
+                        <NumberBox x:Name="AcceptanceBox" Grid.Column="2" Header="Angular acceptance (0–1)"
+                                   AutomationProperties.Name="Angular acceptance" />
+                        <NumberBox x:Name="EventCountBox" Grid.Row="1" Header="Incident events"
+                                   AutomationProperties.Name="Incident event count" />
+                        <NumberBox x:Name="H0YieldBox" Grid.Row="1" Grid.Column="1"
+                                   Header="H0 predicted yield per event"
+                                   AutomationProperties.Name="H0 predicted yield" />
+                        <NumberBox x:Name="H1YieldBox" Grid.Row="1" Grid.Column="2"
+                                   Header="H1 predicted yield per event"
+                                   AutomationProperties.Name="H1 predicted yield" />
+                    </Grid>
+                    <TextBlock
+                        Text="Expected counts are computed as predicted yield × incident events × angular acceptance. Include beam-energy and resolution effects in the supplied predictions."
+                        TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="AddCandidateButton" Content="Add candidate"
+                                AutomationProperties.Name="Add experiment candidate"
+                                Click="AddCandidateButton_Click" />
+                        <Button x:Name="RemoveCandidateButton" Content="Remove selected"
+                                AutomationProperties.Name="Remove selected candidate"
+                                Click="RemoveCandidateButton_Click" />
+                        <Button x:Name="ClearCandidatesButton" Content="Clear candidates"
+                                AutomationProperties.Name="Clear experiment candidates"
+                                Click="ClearCandidatesButton_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <TextBlock Text="Candidate set and constraints" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <StackPanel Spacing="10">
+                    <ListView x:Name="CandidateList" Height="140"
+                              AutomationProperties.Name="Experiment candidate list" />
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <NumberBox x:Name="MaximumBeamEnergyBox" Header="Maximum beam energy (optional)"
+                                   AutomationProperties.Name="Maximum beam energy constraint" />
+                        <NumberBox x:Name="MaximumResolutionBox" Grid.Column="1"
+                                   Header="Maximum resolution (optional)"
+                                   AutomationProperties.Name="Maximum resolution constraint" />
+                        <NumberBox x:Name="MinimumAcceptanceBox" Grid.Column="2"
+                                   Header="Minimum acceptance (optional)"
+                                   AutomationProperties.Name="Minimum acceptance constraint" />
+                        <NumberBox x:Name="MaximumEventCountBox" Grid.Column="3"
+                                   Header="Maximum events (optional)"
+                                   AutomationProperties.Name="Maximum event count constraint" />
+                    </Grid>
+                    <ComboBox x:Name="ObjectiveBox" Header="Ranking objective" SelectedIndex="0"
+                              AutomationProperties.Name="Sensitivity objective">
+                        <ComboBoxItem Content="Expected discovery sensitivity (H1)" />
+                        <ComboBoxItem Content="Expected exclusion sensitivity (H0)" />
+                    </ComboBox>
+                    <Button x:Name="RankCandidatesButton" Content="Rank experiment candidates"
+                            Style="{StaticResource AccentButtonStyle}"
+                            AutomationProperties.Name="Rank experiment candidates"
+                            Click="RankCandidatesButton_Click" />
+                </StackPanel>
+            </Border>
+            <InfoBar x:Name="DesignerErrorInfoBar" IsOpen="False" IsClosable="False"
+                     Severity="Error" Title="Experiment design unavailable"
+                     AutomationProperties.Name="Experiment design error" />
+            <TextBlock x:Name="DesignerSummaryText" Text="No candidate has been ranked."
+                       Style="{StaticResource SubtitleTextBlockStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <ScrollViewer MaxHeight="420" AutomationProperties.Name="Experiment design results">
+                    <TextBlock x:Name="DesignerResultsText" FontFamily="Consolas"
+                               Text="Ranked results will appear here."
+                               TextWrapping="Wrap" />
+                </ScrollViewer>
+            </Border>
+            <TextBlock Text="Plan an excess search before collecting data" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Select a saved candidate above. Compare up to five doubling exposures, subject to the same constraints. H1 must predict more events than H0. The baseline uses a known background; an optional control adds a separate two-count comparison. Neither is a calibrated X17 search."
+                               TextWrapping="Wrap" />
+                    <Grid ColumnSpacing="12" RowSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <NumberBox x:Name="DiscoveryAlphaBox" Header="Local false-positive threshold (alpha)" Value="0.001"
+                                   AutomationProperties.Name="Discovery alpha" />
+                        <NumberBox x:Name="DiscoveryTargetPowerBox" Grid.Column="1" Header="Target detection probability" Value="0.9"
+                                   AutomationProperties.Name="Discovery target power" />
+                        <NumberBox x:Name="DiscoveryStressBox" Grid.Column="2" Header="Assumed background stress (%)" Value="10"
+                                   AutomationProperties.Name="Discovery background stress" />
+                        <NumberBox x:Name="ControlPrecisionBox" Grid.Row="1" Header="Target control-region relative error" Value="0.1"
+                                   AutomationProperties.Name="Control-region target relative error" />
+                        <NumberBox x:Name="ControlYieldBox" Grid.Row="1" Grid.Column="1"
+                                   Header="Control-region background yield per incident event (optional)"
+                                   AutomationProperties.Name="Control-region background yield" />
+                        <NumberBox x:Name="ControlTransferBox" Grid.Row="1" Grid.Column="2"
+                                   Header="Signal-region/control-region background ratio (optional)"
+                                   AutomationProperties.Name="Control-region transfer factor" />
+                    </Grid>
+                    <NumberBox x:Name="TransferMarginBox" Header="Upper bound above nominal transfer (%)" Value="0"
+                               AutomationProperties.Name="Control-region transfer upper margin" />
+                    <TextBlock Text="With both control inputs, compare known-background power with an on/off test using a finite, independent, signal-free control. Zero margin treats the transfer as known; otherwise supply a defensible hard upper bound, not a one-sigma uncertainty. On/off power is evaluated for expected two-region totals up to 256."
+                               TextWrapping="Wrap" />
+                    <Button Content="Evaluate discovery power" Style="{StaticResource AccentButtonStyle}"
+                            AutomationProperties.Name="Evaluate discovery power" Click="StudyDiscoveryButton_Click" />
+                    <InfoBar x:Name="DiscoveryErrorInfoBar" IsOpen="False" IsClosable="False" Severity="Error"
+                             Title="Discovery study unavailable" />
+                    <TextBox x:Name="DiscoveryReportBox" Header="Last calculated study (input snapshot)"
+                             Text="No discovery study has been run." IsReadOnly="True" AcceptsReturn="True"
+                             TextWrapping="Wrap" MaxHeight="450" AutomationProperties.Name="Discovery power report" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

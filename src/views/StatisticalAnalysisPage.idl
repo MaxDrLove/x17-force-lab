@@ -1,0 +1,8 @@
+namespace X17ForceLab
+{
+    [default_interface]
+    runtimeclass StatisticalAnalysisPage : Microsoft.UI.Xaml.Controls.Page
+    {
+        StatisticalAnalysisPage();
+    }
+}

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="X17ForceLab.ParameterSpacePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <StackPanel Style="{StaticResource X17PageRootPanelStyle}">
+            <TextBlock x:Name="PageTitle" Style="{StaticResource X17PageTitleStyle}" />
+            <TextBlock x:Name="PageSubtitle" Style="{StaticResource X17PageSubtitleStyle}" />
+            <InfoBar
+                IsOpen="True"
+                IsClosable="False"
+                Title="No experimental constraints loaded"
+                Message="A scan without evidence is classified as UNKNOWN / NOT EVALUATED. No region is marked allowed, disfavored or excluded unless a cited assessment is supplied."
+                AutomationProperties.Name="Parameter-space limitations" />
+            <TextBlock Text="Scan configuration" Style="{StaticResource X17SectionHeaderStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <StackPanel Spacing="12">
+                    <ComboBox
+                        x:Name="DimensionBox"
+                        Header="Scan dimensionality"
+                        SelectedIndex="0"
+                        AutomationProperties.Name="Scan dimensionality"
+                        SelectionChanged="DimensionBox_SelectionChanged">
+                        <ComboBoxItem Content="1D" />
+                        <ComboBoxItem Content="2D" />
+                        <ComboBoxItem Content="3D" />
+                    </ComboBox>
+                    <Grid ColumnSpacing="12" RowSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <ComboBox x:Name="XAxisBox" Header="X parameter" SelectedIndex="0"
+                                  AutomationProperties.Name="X parameter">
+                            <ComboBoxItem Content="Mass (MeV/c^2)" />
+                            <ComboBoxItem Content="Width (MeV)" />
+                            <ComboBoxItem Content="Electron coupling" />
+                            <ComboBoxItem Content="Proton coupling" />
+                            <ComboBoxItem Content="Neutron coupling" />
+                            <ComboBoxItem Content="Proton/neutron coupling ratio" />
+                            <ComboBoxItem Content="Branching ratio to electrons" />
+                        </ComboBox>
+                        <NumberBox x:Name="XMinimumBox" Grid.Column="1" Header="Minimum" Value="14"
+                                   AutomationProperties.Name="X minimum" />
+                        <NumberBox x:Name="XMaximumBox" Grid.Column="2" Header="Maximum" Value="20"
+                                   AutomationProperties.Name="X maximum" />
+                        <NumberBox x:Name="XSamplesBox" Grid.Column="3" Header="Samples" Value="25"
+                                   Minimum="2" Maximum="10000" SmallChange="1"
+                                   AutomationProperties.Name="X sample count" />
+                        <Grid x:Name="YAxisRow" Grid.Row="1" ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <ComboBox x:Name="YAxisBox" Header="Y parameter" SelectedIndex="1"
+                                      AutomationProperties.Name="Y parameter">
+                                <ComboBoxItem Content="Mass (MeV/c^2)" />
+                                <ComboBoxItem Content="Width (MeV)" />
+                                <ComboBoxItem Content="Electron coupling" />
+                                <ComboBoxItem Content="Proton coupling" />
+                                <ComboBoxItem Content="Neutron coupling" />
+                                <ComboBoxItem Content="Proton/neutron coupling ratio" />
+                                <ComboBoxItem Content="Branching ratio to electrons" />
+                            </ComboBox>
+                            <NumberBox x:Name="YMinimumBox" Grid.Column="1" Header="Minimum" Value="0"
+                                       AutomationProperties.Name="Y minimum" />
+                            <NumberBox x:Name="YMaximumBox" Grid.Column="2" Header="Maximum" Value="2"
+                                       AutomationProperties.Name="Y maximum" />
+                            <NumberBox x:Name="YSamplesBox" Grid.Column="3" Header="Samples" Value="17"
+                                       Minimum="2" Maximum="10000" SmallChange="1"
+                                       AutomationProperties.Name="Y sample count" />
+                        </Grid>
+                        <Grid x:Name="ZAxisRow" Grid.Row="2" ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <ComboBox x:Name="ZAxisBox" Header="Z parameter" SelectedIndex="2"
+                                      AutomationProperties.Name="Z parameter">
+                                <ComboBoxItem Content="Mass (MeV/c^2)" />
+                                <ComboBoxItem Content="Width (MeV)" />
+                                <ComboBoxItem Content="Electron coupling" />
+                                <ComboBoxItem Content="Proton coupling" />
+                                <ComboBoxItem Content="Neutron coupling" />
+                                <ComboBoxItem Content="Proton/neutron coupling ratio" />
+                                <ComboBoxItem Content="Branching ratio to electrons" />
+                            </ComboBox>
+                            <NumberBox x:Name="ZMinimumBox" Grid.Column="1" Header="Minimum" Value="0"
+                                       AutomationProperties.Name="Z minimum" />
+                            <NumberBox x:Name="ZMaximumBox" Grid.Column="2" Header="Maximum" Value="1"
+                                       AutomationProperties.Name="Z maximum" />
+                            <NumberBox x:Name="ZSamplesBox" Grid.Column="3" Header="Samples" Value="9"
+                                       Minimum="2" Maximum="10000" SmallChange="1"
+                                       AutomationProperties.Name="Z sample count" />
+                        </Grid>
+                    </Grid>
+                </StackPanel>
+            </Border>
+            <Button
+                x:Name="RunScanButton"
+                Content="Run parameter scan"
+                Style="{StaticResource AccentButtonStyle}"
+                AutomationProperties.Name="Run parameter scan"
+                Click="RunScanButton_Click" />
+            <InfoBar
+                x:Name="ScanErrorInfoBar"
+                IsOpen="False"
+                IsClosable="False"
+                Severity="Error"
+                Title="Parameter scan unavailable"
+                AutomationProperties.Name="Parameter scan error" />
+            <TextBlock x:Name="ScanSummaryText" Text="No scan has been run."
+                       Style="{StaticResource SubtitleTextBlockStyle}" />
+            <Border Style="{StaticResource X17CardStyle}">
+                <ScrollViewer MaxHeight="420" AutomationProperties.Name="Parameter scan results">
+                    <TextBlock x:Name="ScanResultsText" FontFamily="Consolas"
+                               Text="Scan results will appear here."
+                               TextWrapping="NoWrap" />
+                </ScrollViewer>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

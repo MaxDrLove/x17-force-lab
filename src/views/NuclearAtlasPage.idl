@@ -1,0 +1,8 @@
+namespace X17ForceLab
+{
+    [default_interface]
+    runtimeclass NuclearAtlasPage : Microsoft.UI.Xaml.Controls.Page
+    {
+        NuclearAtlasPage();
+    }
+}

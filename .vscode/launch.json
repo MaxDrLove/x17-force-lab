@@ -1,0 +1,24 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "X17 Force Lab (Debug x64)",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/x64/Debug/X17ForceLab/X17ForceLab.exe",
+            "cwd": "${workspaceFolder}/build/bin/x64/Debug/X17ForceLab",
+            "preLaunchTask": "build: Debug x64 (no tests)",
+            "console": "internalConsole"
+        },
+        {
+            "name": "Unit tests (Debug x64)",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/x64/Debug/x17tests/x17tests.exe",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "build: Debug x64 (no tests)",
+            "console": "integratedTerminal"
+        }
+    ]
+}
